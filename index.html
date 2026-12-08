@@ -24,20 +24,27 @@
   <script type="module">
     const CDN_URLS = [
       'https://esm.sh/@qubic-lib/qubic-ts-library@0.1.24?bundle',
+      'https://esm.sh/@qubic-lib/qubic-ts-library?bundle',
       'https://cdn.jsdelivr.net/npm/@qubic-lib/qubic-ts-library@0.1.24/+esm',
-      'https://unpkg.com/@qubic-lib/qubic-ts-library@0.1.24/dist/index.mjs'
+      'https://cdn.jsdelivr.net/npm/@qubic-lib/qubic-ts-library/+esm',
+      'https://unpkg.com/@qubic-lib/qubic-ts-library@0.1.24/dist/index.mjs',
+      'https://esm.run/@qubic-lib/qubic-ts-library@0.1.24'
     ];
 
-    window.__qubicLoadPromise = (async () => {
+    window.ensureQubicCryptoLibrary = async function () {
+      if (window.QubicLib && window.QubicLib.QubicTransaction && window.QubicLib.QubicHelper) {
+        return true;
+      }
       for (const url of CDN_URLS) {
         try {
           const mod = await import(url);
-          if (mod && mod.QubicHelper && mod.QubicTransaction) {
+          const resolved = mod?.QubicHelper ? mod : mod?.default;
+          if (resolved && resolved.QubicHelper && resolved.QubicTransaction) {
             window.QubicLib = {
-              QubicHelper: mod.QubicHelper,
-              QubicTransaction: mod.QubicTransaction,
-              PublicKey: mod.PublicKey,
-              Long: mod.Long
+              QubicHelper: resolved.QubicHelper,
+              QubicTransaction: resolved.QubicTransaction,
+              PublicKey: resolved.PublicKey,
+              Long: resolved.Long
             };
             window.__qubicCryptoReady = true;
             if (typeof window.onQubicCryptoReady === 'function') {
@@ -49,12 +56,14 @@
           console.warn('Qubic CDN attempt skipped:', url, err);
         }
       }
-      window.__qubicCryptoError = 'ไม่สามารถเชื่อมต่อไลบรารี FourQ จากภายนอกได้ (กำลังใช้โหมดสำรองในตัว)';
+      window.__qubicCryptoError = 'ไม่สามารถเชื่อมต่อไลบรารี FourQ จากภายนอกได้ กรุณาตรวจสอบอินเทอร์เน็ตหรือเปิดผ่าน HTTPS (GitHub Pages)';
       if (typeof window.onQubicCryptoReady === 'function') {
         window.onQubicCryptoReady();
       }
       return false;
-    })();
+    };
+
+    window.__qubicLoadPromise = window.ensureQubicCryptoLibrary();
   </script>
 
   <style>
@@ -2669,7 +2678,16 @@
       }
 
       if (!window.QubicLib || !window.QubicLib.QubicTransaction) {
-        errBox.textContent = 'กำลังเชื่อมต่อไลบรารีเข้ารหัส FourQ กรุณารอ 2 วินาทีแล้วกดส่งอีกครั้ง';
+        progBox.textContent = '0/3 กำลังเชื่อมต่อไลบรารีเข้ารหัส FourQ จากเครือข่าย...';
+        progBox.classList.remove('hidden');
+        if (typeof window.ensureQubicCryptoLibrary === 'function') {
+          await window.ensureQubicCryptoLibrary();
+        }
+      }
+
+      if (!window.QubicLib || !window.QubicLib.QubicTransaction) {
+        progBox.classList.add('hidden');
+        errBox.textContent = 'ไม่สามารถโหลดไลบรารีเข้ารหัส FourQ ได้ (เบราว์เซอร์บล็อก CDN เมื่อเปิดจาก file:// — กรุณารันผ่าน GitHub Pages หรือเปิดผ่านอินเทอร์เน็ตแล้วลองใหม่)';
         errBox.classList.remove('hidden');
         return;
       }
