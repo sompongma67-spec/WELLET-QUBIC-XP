@@ -753,16 +753,21 @@
 
         <!-- 5. Tabbed Transactions Area -->
         <div class="px-2.5 pb-2.5 flex-1 flex flex-col">
-          <div class="flex items-end gap-1 pl-0.5">
-            <button type="button" id="tabAll" class="xp-tab" onclick="filterTransactions('all')">
-              All Transactions
-            </button>
-            <button type="button" id="tabSent" class="xp-tab inactive" onclick="filterTransactions('sent')">
-              Sent
-            </button>
-            <button type="button" id="tabReceived" class="xp-tab inactive" onclick="filterTransactions('received')">
-              Received
-            </button>
+          <div class="flex flex-wrap items-end justify-between gap-1 pl-0.5">
+            <div class="flex items-end gap-1">
+              <button type="button" id="tabAll" class="xp-tab" onclick="filterTransactions('all')">
+                All Transactions (0)
+              </button>
+              <button type="button" id="tabSent" class="xp-tab inactive" onclick="filterTransactions('sent')">
+                Sent (0)
+              </button>
+              <button type="button" id="tabReceived" class="xp-tab inactive" onclick="filterTransactions('received')">
+                Received (0)
+              </button>
+            </div>
+            <div id="tabSummaryTotals" class="text-[11px] text-gray-700 pb-1 pr-1 font-mono">
+              In: <span class="text-emerald-700 font-bold">+0</span> | Out: <span class="text-red-700 font-bold">-0</span> QUBIC
+            </div>
           </div>
 
           <div class="xp-tab-pane flex-1 flex flex-col">
@@ -770,11 +775,11 @@
               <table class="xp-table">
                 <thead>
                   <tr>
-                    <th class="w-[125px]">Status</th>
-                    <th class="w-[130px]">Date / Tick</th>
-                    <th>Description</th>
-                    <th class="text-right w-[105px]">Debit</th>
-                    <th class="text-right w-[105px]">Credit</th>
+                    <th class="w-[115px]">Status</th>
+                    <th class="w-[145px]">Date / Time & Tick</th>
+                    <th>Description (From / To)</th>
+                    <th class="text-right w-[105px]">Debit (ย้ายออก)</th>
+                    <th class="text-right w-[105px]">Credit (ย้ายเข้า)</th>
                   </tr>
                 </thead>
                 <tbody id="txTableBody"></tbody>
@@ -1763,49 +1768,77 @@
       return window.btoa(binary);
     }
 
-    // ==========================================================================
-    // Render UI
-    // ==========================================================================
     function renderAll() {
       ensureAccountsArray(state);
-      const addrValue = state.address || 'Deriving FourQ Public ID from 55-char Seed...';
-      document.getElementById('qubicAddressInput').value = addrValue;
-      document.getElementById('balanceDisplay').textContent = formatNumber(state.balance);
+      const addrInput = document.getElementById('qubicAddressInput');
+      if (addrInput) addrInput.value = state.address;
+
+      const balDisplay = document.getElementById('balanceDisplay');
+      if (balDisplay) balDisplay.textContent = formatNumber(state.balance);
+
       const accNameEl = document.getElementById('activeAccountNameText');
       if (accNameEl) {
         accNameEl.textContent = `${state.label} (${state.activeAccountIndex + 1}/${state.accounts.length})`;
       }
-      renderAccountSwitcherDropdown();
-      document.getElementById('autoTickMenuLabel').textContent = `Auto-Advance Tick: ${state.autoTick ? 'ON' : 'OFF'}`;
-      document.getElementById('soundMenuLabel').textContent = `Retro XP Sounds: ${state.soundEnabled ? 'ON' : 'OFF'}`;
 
       const modeBadge = document.getElementById('signingModeBadge');
       if (modeBadge) {
         if (state.seed && isValidQubicSeed(state.seed)) {
-          modeBadge.className = 'bg-emerald-100 border border-emerald-500 text-emerald-900 px-2 py-0.5 rounded-sm font-bold';
           modeBadge.textContent = 'Mode: Mainnet Live (Signed)';
+          modeBadge.className = 'bg-emerald-100 border border-emerald-500 text-emerald-900 px-2 py-0.5 rounded-sm font-bold';
         } else {
-          modeBadge.className = 'bg-sky-100 border border-sky-400 text-sky-900 px-2 py-0.5 rounded-sm font-semibold';
-          modeBadge.textContent = 'Mode: Watch-Only (Mainnet)';
+          modeBadge.textContent = 'Mode: Watch-Only Address';
+          modeBadge.className = 'bg-amber-100 border border-amber-500 text-amber-900 px-2 py-0.5 rounded-sm font-bold';
         }
       }
 
-      document.getElementById('tabAll').className = state.filter === 'all' ? 'xp-tab' : 'xp-tab inactive';
-      document.getElementById('tabSent').className = state.filter === 'sent' ? 'xp-tab' : 'xp-tab inactive';
-      document.getElementById('tabReceived').className = state.filter === 'received' ? 'xp-tab' : 'xp-tab inactive';
+      const autoTickLabel = document.getElementById('autoTickMenuLabel');
+      if (autoTickLabel) {
+        autoTickLabel.textContent = `Auto-Advance Tick: ${state.autoTick ? 'ON' : 'OFF'}`;
+      }
+      const soundLabel = document.getElementById('soundMenuLabel');
+      if (soundLabel) {
+        soundLabel.textContent = `Retro XP Sounds: ${state.soundEnabled ? 'ON' : 'OFF'}`;
+      }
+
+      const sentList = state.transactions.filter((tx) => Number(tx.debit) > 0);
+      const recvList = state.transactions.filter((tx) => Number(tx.credit) > 0);
+      const totalIn = recvList.reduce((s, t) => s + Number(t.credit || 0), 0);
+      const totalOut = sentList.reduce((s, t) => s + Number(t.debit || 0), 0);
+
+      const tabAllEl = document.getElementById('tabAll');
+      const tabSentEl = document.getElementById('tabSent');
+      const tabRecvEl = document.getElementById('tabReceived');
+      tabAllEl.className = state.filter === 'all' ? 'xp-tab' : 'xp-tab inactive';
+      tabSentEl.className = state.filter === 'sent' ? 'xp-tab' : 'xp-tab inactive';
+      tabRecvEl.className = state.filter === 'received' ? 'xp-tab' : 'xp-tab inactive';
+      tabAllEl.textContent = `All Transactions (${state.transactions.length})`;
+      tabSentEl.textContent = `Sent (${sentList.length})`;
+      tabRecvEl.textContent = `Received (${recvList.length})`;
+
+      const sumTotalsEl = document.getElementById('tabSummaryTotals');
+      if (sumTotalsEl) {
+        sumTotalsEl.innerHTML = `เข้า: <span class="text-emerald-700 font-bold">+${formatNumber(totalIn)}</span> | ออก: <span class="text-red-700 font-bold">-${formatNumber(totalOut)}</span> QUBIC`;
+      }
 
       const tbody = document.getElementById('txTableBody');
       const filtered = state.transactions.filter((tx) => {
-        if (state.filter === 'sent') return tx.debit > 0;
-        if (state.filter === 'received') return tx.credit > 0;
+        if (state.filter === 'sent') return Number(tx.debit) > 0;
+        if (state.filter === 'received') return Number(tx.credit) > 0;
         return true;
       });
 
       if (filtered.length === 0) {
+        const emptyLabel =
+          state.filter === 'sent'
+            ? 'ยังไม่มีประวัติการโอนออก (Sent) สำหรับบัญชีนี้'
+            : state.filter === 'received'
+            ? 'ยังไม่มีประวัติการรับเหรียญเข้า (Received) สำหรับบัญชีนี้'
+            : 'No Mainnet transactions found for this Qubic Identity yet.';
         tbody.innerHTML = `
           <tr>
             <td colspan="5" class="text-center text-gray-500 py-8">
-              No Mainnet transactions found for this Qubic Identity yet.
+              ${emptyLabel}
             </td>
           </tr>
         `;
@@ -1816,18 +1849,23 @@
               ? `${Math.max(1, state.tick - tx.tick)} ticks`
               : `Target #${formatNumber(tx.tick)}`;
             const statusClass = tx.confirmed ? 'text-gray-800' : 'text-amber-700 font-semibold';
-            const debitStr = tx.debit > 0 ? `-${formatNumber(tx.debit)}` : '';
-            const creditStr = tx.credit > 0 ? `+${formatNumber(tx.credit)}` : '';
+            const debitStr = Number(tx.debit) > 0 ? `-${formatNumber(tx.debit)}` : '';
+            const creditStr = Number(tx.credit) > 0 ? `+${formatNumber(tx.credit)}` : '';
+            const dateLine = tx.date || formatRetroDate(new Date());
+            const tickSub = tx.tick ? `<div class="text-[10px] text-gray-500">Tick #${formatNumber(tx.tick)}</div>` : '';
             return `
               <tr onclick="selectTxRow(this)">
                 <td class="${statusClass}">
                   <span class="inline-block w-2 h-2 rounded-full mr-1 ${tx.confirmed ? 'bg-emerald-500' : 'bg-amber-400'}"></span>
                   ${escapeHtml(statusText)}
                 </td>
-                <td class="text-gray-700">${escapeHtml(tx.date)}</td>
+                <td class="text-gray-800 leading-tight">
+                  <div>${escapeHtml(dateLine)}</div>
+                  ${tickSub}
+                </td>
                 <td class="max-w-[260px] truncate" title="${escapeHtml(tx.description)}">${escapeHtml(tx.description)}</td>
-                <td class="text-right font-mono text-red-700">${debitStr}</td>
-                <td class="text-right font-mono text-emerald-700">${creditStr}</td>
+                <td class="text-right font-mono font-bold text-red-700">${debitStr}</td>
+                <td class="text-right font-mono font-bold text-emerald-700">${creditStr}</td>
               </tr>
             `;
           })
@@ -2211,34 +2249,72 @@
           }
 
           try {
-            const txRes = await fetch(`${QUBIC_RPC_URL}/v2/identities/${state.address}/transfers?pageSize=20`, {
+            const txRes = await fetch(`${QUBIC_RPC_URL}/v2/identities/${state.address}/transfers?pageSize=50`, {
               method: 'GET',
               headers: { Accept: 'application/json' }
             });
             if (txRes.ok) {
               const txData = await txRes.json();
-              const list = txData?.transactions || txData?.data?.transactions || [];
-              if (Array.isArray(list) && list.length > 0) {
-                state.transactions = list.map((item, idx) => {
-                  const tx = item.transaction || item;
-                  const isOutgoing = tx.sourceId === state.address;
-                  const amt = Number(tx.amount || 0);
-                  const txTick = Number(tx.tickNumber || state.tick);
-                  const peerId = isOutgoing ? (tx.destId || 'UNKNOWN') : (tx.sourceId || 'UNKNOWN');
-                  return {
-                    id: tx.txId || `rpc-${txTick}-${idx}`,
-                    status: `${Math.max(1, state.tick - txTick)} ticks`,
-                    confirmed: true,
-                    date: `Tick #${formatNumber(txTick)}`,
-                    tick: txTick,
-                    description: `${isOutgoing ? 'To' : 'From'}: ${peerId.slice(0, 14)}... (Mainnet)`,
-                    debit: isOutgoing ? amt : 0,
-                    credit: isOutgoing ? 0 : amt
-                  };
+              const parsedRpcTxs = [];
+
+              // Handle Qubic RPC v2 grouped structure (transactionsPerTick) AND flat arrays
+              const tickGroups = txData?.data?.transactions || txData?.transactions || [];
+              if (Array.isArray(tickGroups)) {
+                tickGroups.forEach((entry, gIdx) => {
+                  const nestedList = Array.isArray(entry?.transactions) ? entry.transactions : [entry];
+                  nestedList.forEach((item, idx) => {
+                    const tx = item?.transaction || item;
+                    if (!tx || (!tx.sourceId && !tx.destId)) return;
+
+                    const isOutgoing = tx.sourceId === state.address;
+                    const amt = Number(tx.amount || 0);
+                    const txTick = Number(tx.tickNumber || entry?.tickNumber || state.tick);
+                    const rawTs = item?.timestamp || tx.timestamp || entry?.timestamp;
+                    let formattedDateTime = '';
+                    if (rawTs) {
+                      const tsNum = Number(rawTs);
+                      const dObj = !Number.isNaN(tsNum)
+                        ? new Date(tsNum < 1e12 ? tsNum * 1000 : tsNum)
+                        : new Date(rawTs);
+                      if (!Number.isNaN(dObj.getTime())) {
+                        formattedDateTime = formatRetroDate(dObj);
+                      }
+                    }
+                    if (!formattedDateTime) {
+                      const tickDiffSec = Math.max(0, (state.tick - txTick) * 2);
+                      formattedDateTime = formatRetroDate(new Date(Date.now() - tickDiffSec * 1000));
+                    }
+
+                    const peerId = isOutgoing ? (tx.destId || 'UNKNOWN') : (tx.sourceId || 'UNKNOWN');
+                    const knownPeer = state.addressBook.find((c) => c.address === peerId);
+                    const peerLabel = knownPeer
+                      ? `${knownPeer.label} (${peerId.slice(0, 8)}...)`
+                      : `${peerId.slice(0, 14)}...`;
+
+                    parsedRpcTxs.push({
+                      id: tx.txId || `rpc-${txTick}-${gIdx}-${idx}`,
+                      status: `${Math.max(1, state.tick - txTick)} ticks`,
+                      confirmed: true,
+                      date: formattedDateTime,
+                      tick: txTick,
+                      description: `${isOutgoing ? 'To' : 'From'}: ${peerLabel}`,
+                      debit: isOutgoing ? amt : 0,
+                      credit: isOutgoing ? 0 : amt
+                    });
+                  });
                 });
               }
+
+              // Merge live Mainnet RPC transfers with any locally broadcasted unconfirmed txs
+              if (parsedRpcTxs.length > 0) {
+                const rpcIds = new Set(parsedRpcTxs.map((t) => t.id));
+                const localOnly = (state.transactions || []).filter((t) => !rpcIds.has(t.id));
+                state.transactions = [...parsedRpcTxs, ...localOnly].sort((a, b) => Number(b.tick || 0) - Number(a.tick || 0));
+              }
             }
-          } catch (txErr) {}
+          } catch (txErr) {
+            console.warn('Transfer history fetch note:', txErr);
+          }
         } else if (manual) {
           setStatus(`Synced Qubic Mainnet Tick #${formatNumber(state.tick)} (Epoch ${state.epoch})`);
         }
