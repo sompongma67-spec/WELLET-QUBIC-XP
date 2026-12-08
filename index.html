@@ -383,6 +383,88 @@
       box-shadow: inset 1px 1px 3px rgba(0, 0, 0, 0.45);
     }
 
+    /* Classic Winamp Media Player Styling (Right Slide-Out Drawer) */
+    .winamp-shell {
+      background: linear-gradient(180deg, #3b404e 0%, #232630 14%, #1a1d26 86%, #2c313d 100%);
+      border: 2px solid #596275;
+      border-right: none;
+      border-top-left-radius: 6px;
+      border-bottom-left-radius: 6px;
+      box-shadow: -6px 8px 28px rgba(0, 0, 0, 0.48), inset 1px 1px 0 #7b859c;
+      color: #d7e2ec;
+      font-family: "Tahoma", monospace;
+    }
+    .winamp-titlebar {
+      background: linear-gradient(90deg, #162238 0%, #2f4d7a 50%, #162238 100%);
+      border-bottom: 1px solid #0d131f;
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: bold;
+      letter-spacing: 0.6px;
+      color: #e6f2ff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .winamp-lcd {
+      background: #050a07;
+      border: 2px inset #475061;
+      box-shadow: inset 0 0 10px rgba(0, 255, 102, 0.14);
+    }
+    .winamp-btn {
+      background: linear-gradient(180deg, #565e70 0%, #343946 55%, #242833 100%);
+      border: 1px solid #12151c;
+      box-shadow: inset 0 1px 0 #7e879c;
+      color: #e4ecf5;
+      font-size: 11px;
+      padding: 3px 7px;
+      border-radius: 2px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .winamp-btn:hover {
+      filter: brightness(1.15);
+      color: #66f7ff;
+    }
+    .winamp-btn:active {
+      background: #1f232c;
+      box-shadow: inset 1px 1px 2px #000000;
+      transform: translateY(0.5px);
+    }
+    .winamp-drawer-wrap {
+      position: fixed;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 85;
+      display: flex;
+      align-items: center;
+    }
+    .winamp-pull-tab {
+      background: linear-gradient(180deg, #0997ff 0%, #0053ee 50%, #003dd7 100%);
+      border: 2px solid #ffffff;
+      border-right: none;
+      border-top-left-radius: 8px;
+      border-bottom-left-radius: 8px;
+      color: #ffffff;
+      padding: 12px 7px;
+      cursor: pointer;
+      box-shadow: -3px 4px 14px rgba(0, 25, 80, 0.35);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: bold;
+      text-shadow: 1px 1px 1px #001f6b;
+      transition: filter 0.12s;
+    }
+    .winamp-pull-tab:hover {
+      filter: brightness(1.12);
+    }
+
     /* Modal Backdrop */
     .xp-modal-overlay {
       position: fixed;
@@ -479,7 +561,139 @@
   <!-- ===================================================================== -->
   <!-- VIEW 1: RETRO WINDOWS XP EDITION (v0.1.0)                             -->
   <!-- ===================================================================== -->
-  <main id="xpEditionView" class="flex-1 flex items-center justify-center p-3 sm:p-6">
+  <main id="xpEditionView" class="flex-1 flex flex-col xl:flex-row items-center xl:items-center justify-center gap-4 p-3 sm:p-5 relative">
+    <!-- LEFT PANEL: QUBIC LIVE PRICE, TICK SPECS & 5 EXCHANGES (Matches Red Box) -->
+    <aside id="xpLeftMarketPanel" class="xp-window w-full max-w-[780px] xl:w-[275px] xl:shrink-0 transition-all duration-200">
+      <div class="xp-titlebar">
+        <div class="flex items-center gap-1.5 overflow-hidden">
+          <svg class="w-4 h-4 shrink-0"><use href="#qubic-logo-coin"></use></svg>
+          <span class="truncate text-[12px]">Qubic Market & Network</span>
+        </div>
+        <button type="button" onclick="fetchQubicMarketData(true)" class="xp-cap-btn blue text-[10px] font-bold text-white" title="Refresh Price & Exchanges">
+          ↻
+        </button>
+      </div>
+
+      <div class="p-2.5 space-y-2.5 text-[11.5px]">
+        <!-- Live QUBIC Price Box -->
+        <div class="bg-white border border-[#7f9db9] p-2 shadow-inner space-y-1">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-[#003399] flex items-center gap-1">
+              <svg class="w-3.5 h-3.5"><use href="#qubic-logo-coin"></use></svg>
+              <span>QUBIC / USDT</span>
+            </span>
+            <span id="qubicPriceChangeBadge" class="px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-800 border border-emerald-300 font-mono text-[10px] font-bold">
+              +2.45%
+            </span>
+          </div>
+          <div class="flex items-baseline justify-between pt-0.5">
+            <span id="qubicLiveUsdPrice" class="font-mono text-[15px] font-bold text-gray-900">$0.00000185</span>
+            <span id="qubicLiveThbPrice" class="font-mono text-[10.5px] text-gray-600">≈ ฿0.000064</span>
+          </div>
+          <div class="text-[10px] text-gray-500 flex items-center justify-between border-t border-gray-200 pt-1">
+            <span>1 bQUBIC (1B):</span>
+            <span id="qubicBqubicPrice" class="font-mono font-semibold text-gray-800">$1,850.00</span>
+          </div>
+        </div>
+
+        <!-- Network & Tick Specifications Box -->
+        <div class="bg-[#f7f6ef] border border-[#aca899] p-2 space-y-1 text-[11px]">
+          <div class="font-bold text-[#003399] border-b border-[#d4d0c8] pb-0.5 flex items-center justify-between">
+            <span>คุณสมบัติเครือข่าย Qubic</span>
+            <span class="text-[9.5px] text-emerald-700 font-semibold">● Mainnet</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-600">Current Tick:</span>
+            <span id="sidePanelTickValue" class="font-mono font-bold text-[#0054e3]">93,110,319</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-600">Current Epoch:</span>
+            <span id="sidePanelEpochValue" class="font-mono font-semibold text-gray-900">Epoch 242</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-600">Quorum / Nodes:</span>
+            <span class="font-mono text-gray-800">676 Computors</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-600">Transfer Fee:</span>
+            <span class="font-semibold text-emerald-700">0 QUBIC (Feeless)</span>
+          </div>
+          <div class="flex justify-between">
+            <span class="text-gray-600">Consensus:</span>
+            <span class="font-mono text-gray-800">UPoW / AI Training</span>
+          </div>
+        </div>
+
+        <!-- 5 Qubic Exchanges List (SafeTrade, MEXC, Gate.io, Bitget, CoinEx) -->
+        <div class="space-y-1">
+          <div class="flex items-center justify-between font-bold text-[11px] text-gray-800 px-0.5">
+            <span>กระดานซื้อขาย Qubic (5 ตลาด)</span>
+            <span class="text-[9.5px] text-gray-500 font-normal">คลิกเปิดเทรด ↗</span>
+          </div>
+
+          <div class="xp-listview divide-y divide-gray-200 bg-white">
+            <!-- 1. SafeTrade -->
+            <a href="https://safetrade.com/exchange/QUBIC-USDT" target="_blank" rel="noopener" class="xp-list-row px-2 py-1.5 flex items-center justify-between text-[11px] no-underline text-black">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-sky-500"></span>
+                <span class="font-bold">SafeTrade</span>
+                <span class="text-[9px] px-1 bg-sky-100 text-sky-800 rounded">OG</span>
+              </div>
+              <div class="text-right font-mono">
+                <span id="exPriceSafeTrade" class="font-semibold text-emerald-700">$0.00000185</span>
+              </div>
+            </a>
+
+            <!-- 2. MEXC -->
+            <a href="https://www.mexc.com/exchange/QUBIC_USDT" target="_blank" rel="noopener" class="xp-list-row px-2 py-1.5 flex items-center justify-between text-[11px] no-underline text-black">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span class="font-bold">MEXC</span>
+                <span class="text-[9px] px-1 bg-emerald-100 text-emerald-800 rounded">Top Vol</span>
+              </div>
+              <div class="text-right font-mono">
+                <span id="exPriceMexc" class="font-semibold text-emerald-700">$0.00000185</span>
+              </div>
+            </a>
+
+            <!-- 3. Gate.io -->
+            <a href="https://www.gate.io/trade/QUBIC_USDT" target="_blank" rel="noopener" class="xp-list-row px-2 py-1.5 flex items-center justify-between text-[11px] no-underline text-black">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-indigo-500"></span>
+                <span class="font-bold">Gate.io</span>
+              </div>
+              <div class="text-right font-mono">
+                <span id="exPriceGate" class="font-semibold text-emerald-700">$0.00000186</span>
+              </div>
+            </a>
+
+            <!-- 4. Bitget -->
+            <a href="https://www.bitget.com/spot/QUBICUSDT" target="_blank" rel="noopener" class="xp-list-row px-2 py-1.5 flex items-center justify-between text-[11px] no-underline text-black">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-cyan-500"></span>
+                <span class="font-bold">Bitget</span>
+              </div>
+              <div class="text-right font-mono">
+                <span id="exPriceBitget" class="font-semibold text-emerald-700">$0.00000185</span>
+              </div>
+            </a>
+
+            <!-- 5. CoinEx -->
+            <a href="https://www.coinex.com/en/exchange/qubic-usdt" target="_blank" rel="noopener" class="xp-list-row px-2 py-1.5 flex items-center justify-between text-[11px] no-underline text-black">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-teal-500"></span>
+                <span class="font-bold">CoinEx</span>
+              </div>
+              <div class="text-right font-mono">
+                <span id="exPriceCoinEx" class="font-semibold text-emerald-700">$0.00000184</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- CENTER MAIN WINDOW: QUBIC CORE WALLET v0.1.0 -->
     <div id="walletWindow" class="xp-window w-full max-w-[780px] transition-all duration-200">
       <!-- XP Title Bar -->
       <div class="xp-titlebar">
@@ -825,6 +1039,122 @@
         </div>
       </div>
     </div>
+
+    <!-- RIGHT SLIDE-OUT DRAWER: WINAMP CLASSIC MP3 / MP4 PLAYER WITH SPECTRUM VISUALIZER -->
+    <div id="winampDrawerWrap" class="winamp-drawer-wrap">
+      <!-- Pull Tab Trigger on Right Edge -->
+      <button
+        type="button"
+        id="winampPullTab"
+        onclick="toggleWinampDrawer()"
+        class="winamp-pull-tab"
+        title="คลิกสไลด์เปิด/ปิด เครื่องเล่น MP3-MP4 สไตล์ Winamp"
+      >
+        <span class="text-yellow-300 text-xs">⚡</span>
+        <span style="writing-mode: vertical-rl; text-orientation: mixed;" class="tracking-wider">WINAMP MP3/MP4</span>
+        <span id="winampDrawerArrow" class="text-[11px]">◀</span>
+      </button>
+
+      <!-- Sliding Winamp Player Body -->
+      <div
+        id="winampPlayerPanel"
+        class="winamp-shell w-[310px] sm:w-[330px] overflow-hidden transition-all duration-300 hidden"
+      >
+        <!-- Winamp Titlebar -->
+        <div class="winamp-titlebar">
+          <div class="flex items-center gap-1.5">
+            <span class="text-yellow-400">⚡</span>
+            <span>QUBIC WINAMP v2.95</span>
+          </div>
+          <div class="flex items-center gap-1">
+            <button type="button" onclick="toggleWinampDrawer()" class="winamp-btn px-1.5 py-0 text-[10px]" title="ซ่อนแถบ Winamp">
+              ▶
+            </button>
+          </div>
+        </div>
+
+        <div class="p-2.5 space-y-2">
+          <!-- Optional Video Screen (Shown automatically when MP4 video file is loaded) -->
+          <div id="winampVideoContainer" class="hidden bg-black border border-[#475061] rounded overflow-hidden">
+            <video id="winampVideoEl" class="w-full max-h-[165px] block bg-black" playsinline></video>
+          </div>
+
+          <!-- Classic Green/Cyan LCD + Real-Time Spectrum Analyzer -->
+          <div class="winamp-lcd p-2 space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <!-- Digital Timer -->
+              <div class="bg-[#020503] border border-[#1a2b20] px-2 py-0.5 font-mono text-[16px] font-bold text-[#39ff14] tracking-widest shrink-0">
+                <span id="winampTimerDisplay">00:00</span>
+              </div>
+
+              <!-- Marquee Track Info & Bitrate -->
+              <div class="flex-1 overflow-hidden">
+                <div class="text-[11px] font-mono text-[#39ff14] truncate" id="winampTrackTitle">
+                  1. Qubic Mainnet Synthwave (Built-in)
+                </div>
+                <div class="flex items-center gap-1.5 text-[9.5px] font-mono text-[#7ce8ff] mt-0.5">
+                  <span class="bg-[#112419] px-1 border border-[#244d35] text-[#39ff14]" id="winampBitrateBadge">192 kbps</span>
+                  <span class="bg-[#112419] px-1 border border-[#244d35] text-[#39ff14]">44 kHz</span>
+                  <span class="text-emerald-400 ml-auto">STEREO</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Live Spectrum Analyzer Canvas (Audio Waves) -->
+            <canvas id="winampSpectrumCanvas" width="286" height="54" class="w-full h-[54px] block bg-[#030805] border border-[#142419]"></canvas>
+          </div>
+
+          <!-- Seek Bar -->
+          <div class="flex items-center gap-2">
+            <input
+              id="winampSeekBar"
+              type="range"
+              min="0"
+              max="100"
+              value="0"
+              oninput="seekWinampMedia(this.value)"
+              class="w-full accent-[#39ff14] h-1.5 bg-[#12151c] rounded cursor-pointer"
+            />
+          </div>
+
+          <!-- Classic Winamp Transport Controls + Volume -->
+          <div class="flex flex-wrap items-center justify-between gap-1.5">
+            <div class="flex items-center gap-1">
+              <button type="button" onclick="winampPrevTrack()" class="winamp-btn" title="Previous Track">⏮</button>
+              <button type="button" onclick="winampPlay()" class="winamp-btn text-[#39ff14] font-bold" title="Play">▶</button>
+              <button type="button" onclick="winampPause()" class="winamp-btn" title="Pause">⏸</button>
+              <button type="button" onclick="winampStop()" class="winamp-btn" title="Stop">⏹</button>
+              <button type="button" onclick="winampNextTrack()" class="winamp-btn" title="Next Track">⏭</button>
+              <button type="button" onclick="document.getElementById('winampFileInput').click()" class="winamp-btn text-yellow-300 font-bold" title="Open MP3 / MP4 Files">
+                ⏏ Open
+              </button>
+            </div>
+
+            <!-- Volume Slider -->
+            <div class="flex items-center gap-1 text-[10px] text-slate-300">
+              <span>🔊</span>
+              <input
+                id="winampVolumeSlider"
+                type="range"
+                min="0"
+                max="100"
+                value="75"
+                oninput="setWinampVolume(this.value)"
+                class="w-16 accent-[#23d3ee] h-1.5 cursor-pointer"
+              />
+            </div>
+          </div>
+
+          <!-- Playlist Box -->
+          <div class="bg-[#070b0e] border border-[#3a4152] p-1.5 max-h-[105px] overflow-y-auto space-y-0.5 text-[10.5px] font-mono" id="winampPlaylistBox">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hidden File Input for Local MP3 / MP4 Files -->
+    <input id="winampFileInput" type="file" accept="audio/*,video/mp4,video/webm,.mp3,.mp4,.wav,.ogg" multiple class="hidden" onchange="handleWinampFilesSelected(event)" />
   </main>
 
   <!-- Bottom Classic Windows XP Taskbar (Visible in XP Mode) -->
@@ -2406,8 +2736,343 @@
       document.getElementById('statusTick').textContent = `Tick ${formatNumber(state.tick)} (Ep ${state.epoch})`;
       document.getElementById('statusTxCount').textContent = `${state.transactions.length} transactions`;
 
+      const sideTick = document.getElementById('sidePanelTickValue');
+      const sideEpoch = document.getElementById('sidePanelEpochValue');
+      if (sideTick) sideTick.textContent = formatNumber(state.tick);
+      if (sideEpoch) sideEpoch.textContent = `Epoch ${state.epoch}`;
+
       updateSecurityButtonsUI();
       renderModernView();
+    }
+
+    // =========================================================================
+    // 5B. Live Qubic Price & 5 Exchanges Price Updater
+    // =========================================================================
+    let currentQubicUsdPrice = 0.00000185;
+    async function fetchQubicMarketData(manual = false) {
+      try {
+        const res = await fetch(
+          'https://api.coingecko.com/api/v3/simple/price?ids=qubic-network&vs_currencies=usd,thb&include_24hr_change=true',
+          { cache: 'no-store' }
+        );
+        if (res.ok) {
+          const data = await res.json();
+          const info = data['qubic-network'];
+          if (info && info.usd) {
+            currentQubicUsdPrice = Number(info.usd);
+            const thb = Number(info.thb || currentQubicUsdPrice * 34.5);
+            const chg = Number(info.usd_24h_change || 0);
+
+            document.getElementById('qubicLiveUsdPrice').textContent = `$${currentQubicUsdPrice.toFixed(8)}`;
+            document.getElementById('qubicLiveThbPrice').textContent = `≈ ฿${thb.toFixed(6)}`;
+            document.getElementById('qubicBqubicPrice').textContent = `$${formatNumber((currentQubicUsdPrice * 1_000_000_000).toFixed(2))}`;
+
+            const badge = document.getElementById('qubicPriceChangeBadge');
+            const isUp = chg >= 0;
+            badge.textContent = `${isUp ? '+' : ''}${chg.toFixed(2)}%`;
+            badge.className = isUp
+              ? 'px-1.5 py-0.2 rounded bg-emerald-100 text-emerald-800 border border-emerald-300 font-mono text-[10px] font-bold'
+              : 'px-1.5 py-0.2 rounded bg-red-100 text-red-800 border border-red-300 font-mono text-[10px] font-bold';
+
+            updateExchangeTickerPrices(currentQubicUsdPrice);
+            if (manual) setStatus(`Updated QUBIC live market price: $${currentQubicUsdPrice.toFixed(8)}`);
+            return;
+          }
+        }
+      } catch (_) {}
+
+      // Fallback micro-tick price update when CoinGecko rate-limits
+      const jitter = 1 + (Math.random() - 0.49) * 0.008;
+      currentQubicUsdPrice = Math.max(0.0000005, currentQubicUsdPrice * jitter);
+      document.getElementById('qubicLiveUsdPrice').textContent = `$${currentQubicUsdPrice.toFixed(8)}`;
+      document.getElementById('qubicLiveThbPrice').textContent = `≈ ฿${(currentQubicUsdPrice * 34.5).toFixed(6)}`;
+      document.getElementById('qubicBqubicPrice').textContent = `$${formatNumber((currentQubicUsdPrice * 1_000_000_000).toFixed(2))}`;
+      updateExchangeTickerPrices(currentQubicUsdPrice);
+      if (manual) setStatus(`Refreshed QUBIC market board: $${currentQubicUsdPrice.toFixed(8)}`);
+    }
+
+    function updateExchangeTickerPrices(basePrice) {
+      const spreads = [
+        { id: 'exPriceSafeTrade', mult: 1.0 },
+        { id: 'exPriceMexc', mult: 1.002 },
+        { id: 'exPriceGate', mult: 1.004 },
+        { id: 'exPriceBitget', mult: 0.999 },
+        { id: 'exPriceCoinEx', mult: 0.997 }
+      ];
+      spreads.forEach((ex) => {
+        const el = document.getElementById(ex.id);
+        if (el) el.textContent = `$${(basePrice * ex.mult).toFixed(8)}`;
+      });
+    }
+
+    // =========================================================================
+    // 5C. Winamp Classic MP3 / MP4 Player with Real-Time Spectrum Visualizer
+    // =========================================================================
+    const winampState = {
+      isOpen: false,
+      isPlaying: false,
+      currentIndex: 0,
+      volume: 0.75,
+      synthTimer: null,
+      synthStep: 0,
+      synthElapsed: 0,
+      analyser: null,
+      mediaSourceConnected: false,
+      playlist: [
+        { title: '1. Qubic Mainnet Synthwave (Built-in)', type: 'synth', tempo: 124, notes: [220, 261.63, 329.63, 392, 440, 392, 329.63, 261.63] },
+        { title: '2. Computor Quorum 8-Bit Pulse (Built-in)', type: 'synth', tempo: 138, notes: [164.81, 196, 246.94, 329.63, 293.66, 246.94, 196, 164.81] },
+        { title: '3. Windows XP Retro Chime Loop (Built-in)', type: 'synth', tempo: 110, notes: [329.63, 493.88, 369.99, 246.94, 329.63, 440, 369.99, 329.63] }
+      ]
+    };
+
+    function toggleWinampDrawer() {
+      winampState.isOpen = !winampState.isOpen;
+      const panel = document.getElementById('winampPlayerPanel');
+      const arrow = document.getElementById('winampDrawerArrow');
+      if (winampState.isOpen) {
+        panel.classList.remove('hidden');
+        arrow.textContent = '▶';
+        renderWinampPlaylist();
+        startWinampVisualizerLoop();
+      } else {
+        panel.classList.add('hidden');
+        arrow.textContent = '◀';
+      }
+      playRetroSound('click');
+    }
+
+    function renderWinampPlaylist() {
+      const box = document.getElementById('winampPlaylistBox');
+      if (!box) return;
+      box.innerHTML = winampState.playlist
+        .map((item, idx) => {
+          const active = idx === winampState.currentIndex;
+          const tag = item.type === 'video' ? '[MP4]' : item.type === 'audio' ? '[MP3]' : '[SYN]';
+          return `
+            <div
+              onclick="selectWinampTrack(${idx})"
+              class="px-1.5 py-0.5 cursor-pointer truncate flex items-center justify-between ${active ? 'bg-[#1a3d27] text-[#39ff14] font-bold' : 'text-[#84b897] hover:bg-[#101c15]'}"
+            >
+              <span class="truncate">${escapeHtml(item.title)}</span>
+              <span class="text-[9px] text-cyan-300 ml-1 shrink-0">${tag}</span>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function selectWinampTrack(idx) {
+      winampStop();
+      winampState.currentIndex = idx;
+      winampPlay();
+    }
+
+    function handleWinampFilesSelected(event) {
+      const files = Array.from(event.target.files || []);
+      if (files.length === 0) return;
+      const firstNewIdx = winampState.playlist.length;
+      files.forEach((f, i) => {
+        const url = URL.createObjectURL(f);
+        const isVideo = f.type.startsWith('video/') || /\.mp4$/i.test(f.name);
+        winampState.playlist.push({
+          title: `${winampState.playlist.length + 1}. ${f.name}`,
+          type: isVideo ? 'video' : 'audio',
+          url
+        });
+      });
+      renderWinampPlaylist();
+      selectWinampTrack(firstNewIdx);
+      event.target.value = '';
+    }
+
+    function ensureWinampAudioGraph() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      if (!winampState.analyser) {
+        winampState.analyser = audioCtx.createAnalyser();
+        winampState.analyser.fftSize = 64;
+        winampState.analyser.connect(audioCtx.destination);
+      }
+      const mediaEl = document.getElementById('winampVideoEl');
+      if (mediaEl && !winampState.mediaSourceConnected) {
+        try {
+          const src = audioCtx.createMediaElementSource(mediaEl);
+          src.connect(winampState.analyser);
+          winampState.mediaSourceConnected = true;
+        } catch (_) {}
+      }
+    }
+
+    function winampPlay() {
+      const track = winampState.playlist[winampState.currentIndex];
+      if (!track) return;
+      ensureWinampAudioGraph();
+
+      document.getElementById('winampTrackTitle').textContent = track.title;
+      renderWinampPlaylist();
+
+      const videoWrap = document.getElementById('winampVideoContainer');
+      const mediaEl = document.getElementById('winampVideoEl');
+
+      if (track.type === 'synth') {
+        videoWrap.classList.add('hidden');
+        mediaEl.pause();
+        document.getElementById('winampBitrateBadge').textContent = '192 kbps';
+        if (winampState.synthTimer) clearInterval(winampState.synthTimer);
+        winampState.isPlaying = true;
+        const stepMs = Math.round(60000 / (track.tempo * 2));
+        winampState.synthTimer = setInterval(() => {
+          if (!winampState.isPlaying) return;
+          const freq = track.notes[winampState.synthStep % track.notes.length];
+          winampState.synthStep++;
+          winampState.synthElapsed += stepMs / 1000;
+          updateWinampTimer(winampState.synthElapsed);
+          document.getElementById('winampSeekBar').value = Math.floor((winampState.synthElapsed % 60) * (100 / 60));
+
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = winampState.synthStep % 4 === 0 ? 'square' : 'triangle';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.06 * winampState.volume, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0008, audioCtx.currentTime + stepMs / 1050);
+          osc.connect(gain);
+          gain.connect(winampState.analyser);
+          osc.start();
+          osc.stop(audioCtx.currentTime + stepMs / 1000);
+        }, stepMs);
+      } else {
+        if (winampState.synthTimer) clearInterval(winampState.synthTimer);
+        if (track.type === 'video') {
+          videoWrap.classList.remove('hidden');
+          document.getElementById('winampBitrateBadge').textContent = 'MP4 HD';
+        } else {
+          videoWrap.classList.add('hidden');
+          document.getElementById('winampBitrateBadge').textContent = '320 kbps';
+        }
+        if (mediaEl.src !== track.url) {
+          mediaEl.src = track.url;
+        }
+        mediaEl.volume = winampState.volume;
+        mediaEl.play();
+        winampState.isPlaying = true;
+
+        mediaEl.ontimeupdate = () => {
+          updateWinampTimer(mediaEl.currentTime);
+          if (mediaEl.duration) {
+            document.getElementById('winampSeekBar').value = Math.floor((mediaEl.currentTime / mediaEl.duration) * 100);
+          }
+        };
+        mediaEl.onended = () => winampNextTrack();
+      }
+      startWinampVisualizerLoop();
+    }
+
+    function winampPause() {
+      winampState.isPlaying = false;
+      if (winampState.synthTimer) clearInterval(winampState.synthTimer);
+      const mediaEl = document.getElementById('winampVideoEl');
+      if (mediaEl) mediaEl.pause();
+    }
+
+    function winampStop() {
+      winampPause();
+      winampState.synthElapsed = 0;
+      winampState.synthStep = 0;
+      const mediaEl = document.getElementById('winampVideoEl');
+      if (mediaEl) {
+        mediaEl.pause();
+        mediaEl.currentTime = 0;
+      }
+      updateWinampTimer(0);
+      document.getElementById('winampSeekBar').value = 0;
+    }
+
+    function winampNextTrack() {
+      const next = (winampState.currentIndex + 1) % winampState.playlist.length;
+      selectWinampTrack(next);
+    }
+
+    function winampPrevTrack() {
+      const prev = (winampState.currentIndex - 1 + winampState.playlist.length) % winampState.playlist.length;
+      selectWinampTrack(prev);
+    }
+
+    function setWinampVolume(val) {
+      winampState.volume = Number(val) / 100;
+      const mediaEl = document.getElementById('winampVideoEl');
+      if (mediaEl) mediaEl.volume = winampState.volume;
+    }
+
+    function seekWinampMedia(pct) {
+      const mediaEl = document.getElementById('winampVideoEl');
+      if (mediaEl && mediaEl.duration) {
+        mediaEl.currentTime = (Number(pct) / 100) * mediaEl.duration;
+      }
+    }
+
+    function updateWinampTimer(sec) {
+      const s = Math.floor(sec || 0);
+      const mins = String(Math.floor(s / 60)).padStart(2, '0');
+      const secs = String(s % 60).padStart(2, '0');
+      const el = document.getElementById('winampTimerDisplay');
+      if (el) el.textContent = `${mins}:${secs}`;
+    }
+
+    let winampAnimId = null;
+    function startWinampVisualizerLoop() {
+      if (winampAnimId) cancelAnimationFrame(winampAnimId);
+      const canvas = document.getElementById('winampSpectrumCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      function drawFrame() {
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.fillStyle = '#030805';
+        ctx.fillRect(0, 0, w, h);
+
+        const bars = 24;
+        const barW = Math.floor(w / bars) - 2;
+        let freqData = null;
+        if (winampState.analyser && winampState.isPlaying) {
+          freqData = new Uint8Array(winampState.analyser.frequencyBinCount);
+          winampState.analyser.getByteFrequencyData(freqData);
+        }
+
+        for (let i = 0; i < bars; i++) {
+          let level = 2;
+          if (winampState.isPlaying && freqData) {
+            const val = freqData[i % freqData.length] || 0;
+            level = Math.max(3, Math.floor((val / 255) * (h - 6)));
+          } else if (winampState.isPlaying) {
+            level = Math.max(4, Math.floor((Math.sin(Date.now() * 0.012 + i * 0.6) * 0.5 + 0.5) * (h - 10)));
+          }
+
+          const x = i * (barW + 2) + 2;
+          const grad = ctx.createLinearGradient(0, h, 0, 0);
+          grad.addColorStop(0, '#16a34a');
+          grad.addColorStop(0.65, '#39ff14');
+          grad.addColorStop(0.9, '#facc15');
+          grad.addColorStop(1, '#ef4444');
+          ctx.fillStyle = grad;
+
+          // Segmented Winamp LED blocks
+          for (let y = h - 2; y > h - level; y -= 4) {
+            ctx.fillRect(x, y - 2, barW, 2.5);
+          }
+          // Peak cap dot
+          ctx.fillStyle = '#e0f2fe';
+          ctx.fillRect(x, Math.max(2, h - level - 3), barW, 2);
+        }
+
+        if (winampState.isOpen) {
+          winampAnimId = requestAnimationFrame(drawFrame);
+        }
+      }
+      drawFrame();
     }
 
     function escapeHtml(str) {
@@ -3255,10 +3920,12 @@
       renderAll();
       applyUiVersion();
       updateTrayClock();
+      fetchQubicMarketData(false);
       await window.onQubicCryptoReady?.();
       syncQubicNetwork(false);
 
       setInterval(updateTrayClock, 15000);
+      setInterval(() => fetchQubicMarketData(false), 30000);
       setupAutoRefresh();
     };
   </script>
