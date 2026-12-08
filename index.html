@@ -433,6 +433,43 @@
       box-shadow: inset 1px 1px 2px #000000;
       transform: translateY(0.5px);
     }
+    /* Winamp Color Themes */
+    .winamp-theme-cyan.winamp-shell {
+      background: linear-gradient(180deg, #0d2b3e 0%, #071926 16%, #05111a 86%, #0c2638 100%);
+      border-color: #23d3ee;
+      box-shadow: -6px 8px 28px rgba(0, 180, 220, 0.35), inset 1px 1px 0 #66e3ff;
+    }
+    .winamp-theme-cyan .winamp-titlebar {
+      background: linear-gradient(90deg, #072233 0%, #0e4f70 50%, #072233 100%);
+      color: #a5f3fc;
+    }
+    .winamp-theme-matrix.winamp-shell {
+      background: linear-gradient(180deg, #0c2414 0%, #06140b 16%, #040d07 86%, #0b2112 100%);
+      border-color: #22c55e;
+      box-shadow: -6px 8px 28px rgba(22, 163, 74, 0.35), inset 1px 1px 0 #4ade80;
+    }
+    .winamp-theme-matrix .winamp-titlebar {
+      background: linear-gradient(90deg, #061c0e 0%, #14532d 50%, #061c0e 100%);
+      color: #bbf7d0;
+    }
+    .winamp-theme-gold.winamp-shell {
+      background: linear-gradient(180deg, #3b2d14 0%, #241b0b 16%, #1a1307 86%, #332610 100%);
+      border-color: #eab308;
+      box-shadow: -6px 8px 28px rgba(202, 138, 4, 0.35), inset 1px 1px 0 #fde047;
+    }
+    .winamp-theme-gold .winamp-titlebar {
+      background: linear-gradient(90deg, #291e09 0%, #713f12 50%, #291e09 100%);
+      color: #fef08a;
+    }
+    .winamp-theme-purple.winamp-shell {
+      background: linear-gradient(180deg, #2b1640 0%, #190c26 16%, #11081a 86%, #241236 100%);
+      border-color: #c084fc;
+      box-shadow: -6px 8px 28px rgba(147, 51, 234, 0.38), inset 1px 1px 0 #e9d5ff;
+    }
+    .winamp-theme-purple .winamp-titlebar {
+      background: linear-gradient(90deg, #1d0e2b 0%, #581c87 50%, #1d0e2b 100%);
+      color: #f3e8ff;
+    }
     .winamp-drawer-wrap {
       position: fixed;
       right: 0;
@@ -569,9 +606,16 @@
           <svg class="w-4 h-4 shrink-0"><use href="#qubic-logo-coin"></use></svg>
           <span class="truncate text-[12px]">Qubic Market & Network</span>
         </div>
-        <button type="button" onclick="fetchQubicMarketData(true)" class="xp-cap-btn blue text-[10px] font-bold text-white" title="Refresh Price & Exchanges">
-          ↻
-        </button>
+        <div class="flex items-center gap-1 shrink-0">
+          <button type="button" onclick="fetchQubicMarketData(true)" class="xp-cap-btn blue text-[10px] font-bold text-white" title="Refresh Price & Exchanges">
+            ↻
+          </button>
+          <button type="button" onclick="toggleMinimizeMarketPanel()" class="xp-cap-btn blue" title="พักหน้าต่างลงทาสบาร์ (Minimize to Taskbar)">
+            <svg width="10" height="10" viewBox="0 0 10 10">
+              <rect x="2" y="7" width="6" height="2" fill="#ffffff" />
+            </svg>
+          </button>
+        </div>
       </div>
 
       <div class="p-2.5 space-y-2.5 text-[11.5px]">
@@ -1037,28 +1081,10 @@
             0 transactions
           </div>
         </div>
-      </div>
-    </div>
-
-    <!-- RIGHT SLIDE-OUT DRAWER: WINAMP CLASSIC MP3 / MP4 PLAYER WITH SPECTRUM VISUALIZER -->
-    <div id="winampDrawerWrap" class="winamp-drawer-wrap">
-      <!-- Pull Tab Trigger on Right Edge -->
-      <button
-        type="button"
-        id="winampPullTab"
-        onclick="toggleWinampDrawer()"
-        class="winamp-pull-tab"
-        title="คลิกสไลด์เปิด/ปิด เครื่องเล่น MP3-MP4 สไตล์ Winamp"
-      >
-        <span class="text-yellow-300 text-xs">⚡</span>
-        <span style="writing-mode: vertical-rl; text-orientation: mixed;" class="tracking-wider">WINAMP MP3/MP4</span>
-        <span id="winampDrawerArrow" class="text-[11px]">◀</span>
-      </button>
-
-      <!-- Sliding Winamp Player Body -->
+      <!-- Sliding Winamp Player Body (Extended Height + Color Switcher + Track Delete) -->
       <div
         id="winampPlayerPanel"
-        class="winamp-shell w-[310px] sm:w-[330px] overflow-hidden transition-all duration-300 hidden"
+        class="winamp-shell w-[315px] sm:w-[345px] overflow-hidden transition-all duration-300 hidden"
       >
         <!-- Winamp Titlebar -->
         <div class="winamp-titlebar">
@@ -1067,7 +1093,13 @@
             <span>QUBIC WINAMP v2.95</span>
           </div>
           <div class="flex items-center gap-1">
-            <button type="button" onclick="toggleWinampDrawer()" class="winamp-btn px-1.5 py-0 text-[10px]" title="ซ่อนแถบ Winamp">
+            <!-- Color Theme Swatches -->
+            <button type="button" onclick="setWinampTheme('classic')" class="w-3 h-3 rounded-full bg-slate-500 border border-white/80 cursor-pointer" title="สี Classic Dark"></button>
+            <button type="button" onclick="setWinampTheme('cyan')" class="w-3 h-3 rounded-full bg-cyan-400 border border-white/80 cursor-pointer" title="สี Qubic Cyan"></button>
+            <button type="button" onclick="setWinampTheme('matrix')" class="w-3 h-3 rounded-full bg-emerald-400 border border-white/80 cursor-pointer" title="สี Matrix Green"></button>
+            <button type="button" onclick="setWinampTheme('gold')" class="w-3 h-3 rounded-full bg-amber-400 border border-white/80 cursor-pointer" title="สี Retro Gold"></button>
+            <button type="button" onclick="setWinampTheme('purple')" class="w-3 h-3 rounded-full bg-purple-400 border border-white/80 cursor-pointer" title="สี Cyber Purple"></button>
+            <button type="button" onclick="toggleWinampDrawer()" class="winamp-btn px-1.5 py-0 text-[10px] ml-1" title="ซ่อนแถบ Winamp">
               ▶
             </button>
           </div>
@@ -1076,7 +1108,7 @@
         <div class="p-2.5 space-y-2">
           <!-- Optional Video Screen (Shown automatically when MP4 video file is loaded) -->
           <div id="winampVideoContainer" class="hidden bg-black border border-[#475061] rounded overflow-hidden">
-            <video id="winampVideoEl" class="w-full max-h-[165px] block bg-black" playsinline></video>
+            <video id="winampVideoEl" class="w-full max-h-[175px] block bg-black" playsinline></video>
           </div>
 
           <!-- Classic Green/Cyan LCD + Real-Time Spectrum Analyzer -->
@@ -1101,7 +1133,7 @@
             </div>
 
             <!-- Live Spectrum Analyzer Canvas (Audio Waves) -->
-            <canvas id="winampSpectrumCanvas" width="286" height="54" class="w-full h-[54px] block bg-[#030805] border border-[#142419]"></canvas>
+            <canvas id="winampSpectrumCanvas" width="305" height="60" class="w-full h-[60px] block bg-[#030805] border border-[#142419]"></canvas>
           </div>
 
           <!-- Seek Bar -->
@@ -1145,8 +1177,16 @@
             </div>
           </div>
 
-          <!-- Playlist Box -->
-          <div class="bg-[#070b0e] border border-[#3a4152] p-1.5 max-h-[105px] overflow-y-auto space-y-0.5 text-[10.5px] font-mono" id="winampPlaylistBox">
+          <!-- Extended Playlist Header + Delete All -->
+          <div class="flex items-center justify-between text-[10px] font-mono text-slate-300 px-0.5 pt-0.5">
+            <span id="winampPlaylistCountLabel">PLAYLIST (3 tracks)</span>
+            <button type="button" onclick="clearWinampUserTracks()" class="text-rose-400 hover:text-rose-300 underline cursor-pointer" title="ลบเพลงที่เพิ่มเข้ามาทั้งหมด">
+              ลบเพลงที่เพิ่ม
+            </button>
+          </div>
+
+          <!-- Extended Tall Playlist Box (Reaches Down into Red Box Area) -->
+          <div class="bg-[#070b0e] border border-[#3a4152] p-1.5 h-[225px] overflow-y-auto space-y-0.5 text-[10.5px] font-mono" id="winampPlaylistBox">
             <!-- Populated by JS -->
           </div>
         </div>
@@ -1159,6 +1199,11 @@
 
   <!-- Bottom Classic Windows XP Taskbar (Visible in XP Mode) -->
   <footer id="xpTaskbar" class="xp-taskbar">
+    <button id="taskbarMarketBtn" type="button" class="xp-taskbar-item active-tab" onclick="toggleMinimizeMarketPanel()">
+      <span class="text-emerald-300 font-bold text-xs">📊</span>
+      <span class="font-normal">Qubic Market</span>
+    </button>
+
     <button id="taskbarWalletBtn" type="button" class="xp-taskbar-item active-tab" onclick="toggleMinimizeWindow()">
       <svg class="w-4 h-4 shrink-0">
         <use href="#qubic-logo-coin"></use>
@@ -2813,6 +2858,7 @@
       isPlaying: false,
       currentIndex: 0,
       volume: 0.75,
+      theme: 'classic',
       synthTimer: null,
       synthStep: 0,
       synthElapsed: 0,
@@ -2824,6 +2870,22 @@
         { title: '3. Windows XP Retro Chime Loop (Built-in)', type: 'synth', tempo: 110, notes: [329.63, 493.88, 369.99, 246.94, 329.63, 440, 369.99, 329.63] }
       ]
     };
+
+    function setWinampTheme(themeName) {
+      winampState.theme = themeName;
+      const panel = document.getElementById('winampPlayerPanel');
+      if (!panel) return;
+      panel.classList.remove(
+        'winamp-theme-cyan',
+        'winamp-theme-matrix',
+        'winamp-theme-gold',
+        'winamp-theme-purple'
+      );
+      if (themeName !== 'classic') {
+        panel.classList.add(`winamp-theme-${themeName}`);
+      }
+      playRetroSound('click');
+    }
 
     function toggleWinampDrawer() {
       winampState.isOpen = !winampState.isOpen;
@@ -2843,22 +2905,73 @@
 
     function renderWinampPlaylist() {
       const box = document.getElementById('winampPlaylistBox');
+      const lbl = document.getElementById('winampPlaylistCountLabel');
+      if (lbl) lbl.textContent = `PLAYLIST (${winampState.playlist.length} tracks)`;
       if (!box) return;
       box.innerHTML = winampState.playlist
         .map((item, idx) => {
           const active = idx === winampState.currentIndex;
           const tag = item.type === 'video' ? '[MP4]' : item.type === 'audio' ? '[MP3]' : '[SYN]';
+          const cleanName = item.title.replace(/^\d+\.\s*/, '');
           return `
             <div
               onclick="selectWinampTrack(${idx})"
-              class="px-1.5 py-0.5 cursor-pointer truncate flex items-center justify-between ${active ? 'bg-[#1a3d27] text-[#39ff14] font-bold' : 'text-[#84b897] hover:bg-[#101c15]'}"
+              class="px-1.5 py-1 cursor-pointer truncate flex items-center justify-between gap-1 ${active ? 'bg-[#1a3d27] text-[#39ff14] font-bold' : 'text-[#84b897] hover:bg-[#101c15]'}"
             >
-              <span class="truncate">${escapeHtml(item.title)}</span>
-              <span class="text-[9px] text-cyan-300 ml-1 shrink-0">${tag}</span>
+              <span class="truncate">${idx + 1}. ${escapeHtml(cleanName)}</span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="text-[9px] text-cyan-300">${tag}</span>
+                ${winampState.playlist.length > 1 ? `<button type="button" onclick="deleteWinampTrack(${idx}, event)" class="text-rose-400 hover:text-rose-300 font-bold px-1" title="ลบเพลงนี้ออก">×</button>` : ''}
+              </div>
             </div>
           `;
         })
         .join('');
+    }
+
+    function deleteWinampTrack(idx, event) {
+      if (event) event.stopPropagation();
+      if (winampState.playlist.length <= 1) return;
+      const removed = winampState.playlist[idx];
+      if (removed && removed.url) {
+        try {
+          URL.revokeObjectURL(removed.url);
+        } catch (_) {}
+      }
+      const wasCurrent = idx === winampState.currentIndex;
+      if (wasCurrent) {
+        winampStop();
+      }
+      winampState.playlist.splice(idx, 1);
+      if (winampState.currentIndex >= winampState.playlist.length) {
+        winampState.currentIndex = Math.max(0, winampState.playlist.length - 1);
+      } else if (idx < winampState.currentIndex) {
+        winampState.currentIndex = Math.max(0, winampState.currentIndex - 1);
+      }
+      renderWinampPlaylist();
+      const cur = winampState.playlist[winampState.currentIndex];
+      if (cur) {
+        document.getElementById('winampTrackTitle').textContent = `${winampState.currentIndex + 1}. ${cur.title.replace(/^\d+\.\s*/, '')}`;
+      }
+      playRetroSound('click');
+    }
+
+    function clearWinampUserTracks() {
+      winampStop();
+      winampState.playlist.forEach((item) => {
+        if (item.url) {
+          try {
+            URL.revokeObjectURL(item.url);
+          } catch (_) {}
+        }
+      });
+      winampState.playlist = winampState.playlist.filter((item) => item.type === 'synth');
+      winampState.currentIndex = 0;
+      renderWinampPlaylist();
+      if (winampState.playlist[0]) {
+        document.getElementById('winampTrackTitle').textContent = winampState.playlist[0].title;
+      }
+      playRetroSound('click');
     }
 
     function selectWinampTrack(idx) {
@@ -3053,10 +3166,24 @@
 
           const x = i * (barW + 2) + 2;
           const grad = ctx.createLinearGradient(0, h, 0, 0);
-          grad.addColorStop(0, '#16a34a');
-          grad.addColorStop(0.65, '#39ff14');
-          grad.addColorStop(0.9, '#facc15');
-          grad.addColorStop(1, '#ef4444');
+          if (winampState.theme === 'cyan') {
+            grad.addColorStop(0, '#0284c7');
+            grad.addColorStop(0.65, '#22d3ee');
+            grad.addColorStop(0.95, '#e0f2fe');
+          } else if (winampState.theme === 'gold') {
+            grad.addColorStop(0, '#b45309');
+            grad.addColorStop(0.65, '#facc15');
+            grad.addColorStop(0.95, '#fef08a');
+          } else if (winampState.theme === 'purple') {
+            grad.addColorStop(0, '#7e22ce');
+            grad.addColorStop(0.65, '#c084fc');
+            grad.addColorStop(0.95, '#f3e8ff');
+          } else {
+            grad.addColorStop(0, '#16a34a');
+            grad.addColorStop(0.65, '#39ff14');
+            grad.addColorStop(0.9, '#facc15');
+            grad.addColorStop(1, '#ef4444');
+          }
           ctx.fillStyle = grad;
 
           // Segmented Winamp LED blocks
@@ -3513,6 +3640,21 @@
     document.addEventListener('click', () => {
       closeAllMenus();
     });
+
+    let marketMinimized = false;
+    function toggleMinimizeMarketPanel() {
+      marketMinimized = !marketMinimized;
+      const panel = document.getElementById('xpLeftMarketPanel');
+      const taskBtn = document.getElementById('taskbarMarketBtn');
+      if (marketMinimized) {
+        panel.classList.add('hidden');
+        if (taskBtn) taskBtn.classList.remove('active-tab');
+      } else {
+        panel.classList.remove('hidden');
+        if (taskBtn) taskBtn.classList.add('active-tab');
+      }
+      playRetroSound('click');
+    }
 
     function toggleMinimizeWindow() {
       state.minimized = !state.minimized;
