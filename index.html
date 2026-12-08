@@ -16,6 +16,7 @@
   <meta name="theme-color" content="#0054e3" />
   <meta name="description" content="Qubic Core Wallet v0.1.0 & v4.26.4 Dual Edition for Qubic Network (wallet.qubic.org)" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js"></script>
   <style>
     /* ==========================================================================
        Windows XP Luna Blue / Classic Qt Retro Styling
@@ -2619,55 +2620,62 @@
       const canvas = document.getElementById('qubicQrCanvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      const size = 25;
-      const scale = Math.floor(canvas.width / size);
-      ctx.fillStyle = '#ffffff';
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      const text = String(identity || '').trim();
 
-      function drawFinder(ox, oy) {
-        ctx.fillStyle = '#09131c';
-        ctx.fillRect(ox * scale, oy * scale, 7 * scale, 7 * scale);
-        ctx.fillStyle = '#ffffff';
-        ctx.fillRect((ox + 1) * scale, (oy + 1) * scale, 5 * scale, 5 * scale);
-        ctx.fillStyle = '#09131c';
-        ctx.fillRect((ox + 2) * scale, (oy + 2) * scale, 3 * scale, 3 * scale);
-      }
+      // Use real ISO/IEC 18004 QR Code generator (Level H = 30% error correction so center logo stays scannable)
+      if (typeof window.qrcode === 'function' && text.length > 0) {
+        try {
+          const qr = window.qrcode(0, 'H');
+          qr.addData(text);
+          qr.make();
 
-      let hash = 2166136261;
-      for (let i = 0; i < identity.length; i++) {
-        hash ^= identity.charCodeAt(i);
-        hash = Math.imul(hash, 16777619);
-      }
+          const moduleCount = qr.getModuleCount();
+          const quietZone = 2;
+          const totalModules = moduleCount + quietZone * 2;
+          const cellSize = canvas.width / totalModules;
 
-      ctx.fillStyle = '#09131c';
-      for (let y = 0; y < size; y++) {
-        for (let x = 0; x < size; x++) {
-          const inTL = x < 8 && y < 8;
-          const inTR = x >= size - 8 && y < 8;
-          const inBL = x < 8 && y >= size - 8;
-          const inCenter = x >= 10 && x <= 14 && y >= 10 && y <= 14;
-          if (inTL || inTR || inBL || inCenter) continue;
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-          const charCode = identity.charCodeAt((y * size + x) % identity.length);
-          const bit = ((hash >>> ((x + y) % 24)) ^ (charCode * (x + 3) + y * 7)) & 1;
-          if (bit === 1) {
-            ctx.fillRect(x * scale, y * scale, scale, scale);
+          ctx.fillStyle = '#09131c';
+          for (let row = 0; row < moduleCount; row++) {
+            for (let col = 0; col < moduleCount; col++) {
+              if (qr.isDark(row, col)) {
+                const x = Math.floor((col + quietZone) * cellSize);
+                const y = Math.floor((row + quietZone) * cellSize);
+                const w = Math.ceil(cellSize);
+                const h = Math.ceil(cellSize);
+                ctx.fillRect(x, y, w, h);
+              }
+            }
           }
+
+          // Center Qubic Badge (kept compact within Level-H 30% error correction tolerance)
+          const badgeSize = Math.floor(canvas.width * 0.16);
+          const bx = Math.floor((canvas.width - badgeSize) / 2);
+          const by = Math.floor((canvas.height - badgeSize) / 2);
+          ctx.fillStyle = '#ffffff';
+          ctx.fillRect(bx - 2, by - 2, badgeSize + 4, badgeSize + 4);
+          ctx.fillStyle = '#09131c';
+          ctx.fillRect(bx, by, badgeSize, badgeSize);
+          ctx.fillStyle = '#9cf8ff';
+          ctx.fillRect(bx + badgeSize * 0.24, by + badgeSize * 0.2, badgeSize * 0.2, badgeSize * 0.48);
+          ctx.fillRect(bx + badgeSize * 0.56, by + badgeSize * 0.2, badgeSize * 0.2, badgeSize * 0.64);
+          return;
+        } catch (err) {
+          console.warn('Standard QR generation fallback:', err);
         }
       }
 
-      drawFinder(0, 0);
-      drawFinder(size - 7, 0);
-      drawFinder(0, size - 7);
-
-      const cx = 10 * scale;
-      const cy = 10 * scale;
-      const cw = 5 * scale;
-      ctx.fillStyle = '#09131c';
-      ctx.fillRect(cx, cy, cw, cw);
-      ctx.fillStyle = '#9cf8ff';
-      ctx.fillRect(cx + scale * 1.2, cy + scale * 0.9, scale * 1.0, scale * 2.5);
-      ctx.fillRect(cx + scale * 2.7, cy + scale * 0.9, scale * 1.0, scale * 3.3);
+      // Fallback QR API image if CDN script was blocked offline
+      const img = new Image();
+      img.crossOrigin = 'anonymous';
+      img.onload = function () {
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      };
+      img.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&ecc=H&data=${encodeURIComponent(text)}`;
     }
 
     function resetDemoWallet() {
