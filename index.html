@@ -600,14 +600,51 @@
   <!-- VIEW 1: RETRO WINDOWS XP EDITION (v0.1.0)                             -->
   <!-- ===================================================================== -->
   <main id="xpEditionView" class="flex-1 flex flex-col xl:flex-row items-center xl:items-center justify-center gap-4 p-3 sm:p-5 relative">
+    <!-- UPPER-RIGHT DESKTOP SHORTCUT: OFFICIAL QUBIC WALLET GLOBE -->
+    <a
+      href="https://wallet.qubic.org/"
+      target="_blank"
+      rel="noopener"
+      onclick="playRetroSound('click')"
+      class="hidden md:flex flex-col items-center gap-1 w-[86px] p-1.5 rounded border border-transparent hover:border-[#316ac5]/70 hover:bg-[#316ac5]/20 cursor-pointer absolute top-4 right-5 z-10 group transition"
+      title="คลิกเพื่อเปิดเว็บกระเป๋าเงินจริงของ Qubic (https://wallet.qubic.org/)"
+    >
+      <div class="relative w-11 h-11 flex items-center justify-center drop-shadow-md group-hover:scale-105 transition-transform">
+        <svg viewBox="0 0 64 64" class="w-11 h-11">
+          <defs>
+            <radialGradient id="xpGlobeGrad" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#8be9ff" />
+              <stop offset="45%" stop-color="#1982e8" />
+              <stop offset="100%" stop-color="#072c6b" />
+            </radialGradient>
+          </defs>
+          <circle cx="32" cy="32" r="28" fill="url(#xpGlobeGrad)" stroke="#ffffff" stroke-width="2" />
+          <ellipse cx="32" cy="32" rx="13" ry="28" fill="none" stroke="#c7f4ff" stroke-width="1.6" />
+          <ellipse cx="32" cy="32" rx="23" ry="28" fill="none" stroke="#9be4ff" stroke-width="1.2" />
+          <line x1="4" y1="32" x2="60" y2="32" stroke="#c7f4ff" stroke-width="1.6" />
+          <path d="M9 20 Q32 25 55 20" fill="none" stroke="#c7f4ff" stroke-width="1.4" />
+          <path d="M9 44 Q32 39 55 44" fill="none" stroke="#c7f4ff" stroke-width="1.4" />
+        </svg>
+        <svg class="w-5 h-5 absolute -bottom-0.5 -right-0.5 drop-shadow">
+          <use href="#qubic-logo-coin"></use>
+        </svg>
+      </div>
+      <span class="text-[11px] leading-tight text-center text-white font-semibold px-1 py-0.5 rounded bg-[#0b2a5b]/75 group-hover:bg-[#316ac5] shadow-sm">
+        Qubic Wallet ↗
+      </span>
+    </a>
+
     <!-- LEFT PANEL: QUBIC LIVE PRICE, TICK SPECS & 5 EXCHANGES -->
-    <aside id="xpLeftMarketPanel" class="xp-window w-full max-w-[780px] xl:w-[275px] xl:shrink-0 transition-all duration-200">
-      <div class="xp-titlebar">
-        <div class="flex items-center gap-1.5 overflow-hidden">
+    <aside id="xpLeftMarketPanel" class="xp-window w-full max-w-[780px] xl:w-[275px] xl:shrink-0 transition-shadow duration-200 z-20">
+      <div id="marketWindowTitlebar" class="xp-titlebar cursor-move" title="ลากแถบนี้เพื่อย้ายตำแหน่งหน้าต่างได้อิสระ">
+        <div class="flex items-center gap-1.5 overflow-hidden pointer-events-none">
           <svg class="w-4 h-4 shrink-0"><use href="#qubic-logo-coin"></use></svg>
           <span class="truncate text-[12px]">Qubic Market & Network</span>
         </div>
-        <div class="flex items-center gap-1 shrink-0">
+        <div class="flex items-center gap-1 shrink-0" onmousedown="event.stopPropagation()" ontouchstart="event.stopPropagation()">
+          <button type="button" onclick="resetXpWindowPositions()" class="xp-cap-btn blue text-[9px] font-bold text-white" title="รีเซ็ตตำแหน่งหน้าต่างกลับตรงกลาง">
+            ⌖
+          </button>
           <button type="button" onclick="fetchQubicMarketData(true)" class="xp-cap-btn blue text-[10px] font-bold text-white" title="Refresh Price & Exchanges">
             ↻
           </button>
@@ -738,15 +775,18 @@
     </aside>
 
     <!-- CENTER MAIN WINDOW: QUBIC CORE WALLET v0.1.0 -->
-    <div id="walletWindow" class="xp-window w-full max-w-[780px] transition-all duration-200">
-      <div class="xp-titlebar">
-        <div class="flex items-center gap-2 overflow-hidden">
+    <div id="walletWindow" class="xp-window w-full max-w-[780px] transition-shadow duration-200 z-20">
+      <div id="walletWindowTitlebar" class="xp-titlebar cursor-move" title="ลากแถบนี้เพื่อย้ายตำแหน่งหน้าต่างได้อิสระ">
+        <div class="flex items-center gap-2 overflow-hidden pointer-events-none">
           <svg class="w-5 h-5 shrink-0" aria-label="Qubic Logo">
             <use href="#qubic-logo-coin"></use>
           </svg>
           <span class="truncate">Qubic — Qubic Core Wallet v0.1.0</span>
         </div>
-        <div class="flex items-center gap-1 shrink-0">
+        <div class="flex items-center gap-1 shrink-0" onmousedown="event.stopPropagation()" ontouchstart="event.stopPropagation()">
+          <button type="button" class="xp-cap-btn blue text-[9px] font-bold text-white" title="รีเซ็ตตำแหน่งหน้าต่างกลับตรงกลาง" onclick="resetXpWindowPositions()">
+            ⌖
+          </button>
           <button type="button" class="xp-cap-btn blue" title="Minimize to Taskbar" onclick="toggleMinimizeWindow()">
             <svg width="10" height="10" viewBox="0 0 10 10">
               <rect x="2" y="7" width="6" height="2" fill="#ffffff" />
@@ -2044,6 +2084,8 @@
         autoRefresh: true,
         minimized: false,
         maximized: false,
+        marketMinimized: false,
+        windowPositions: {},
         transactions: [],
         addressBook: [
           {
@@ -3644,17 +3686,22 @@
 
     function setTxFilter(filter) {
       state.filter = filter;
-      playRetroSound('click');
       renderAll();
+      playRetroSound('click');
     }
 
     function selectTxRow(txId) {
       state.selectedTxId = txId;
       renderAll();
+      const tx = state.transactions.find((t) => t.id === txId);
+      if (tx) {
+        setStatus(`${tx.description} — ${tx.type === 'sent' ? '-' : '+'}${formatNumber(tx.amount)} QUBIC (${tx.dateStr})`);
+      }
     }
 
     function setStatus(msg) {
-      document.getElementById('statusMessage').textContent = msg;
+      const el = document.getElementById('statusMessage');
+      if (el) el.textContent = msg;
     }
 
     function toggleMenu(event, menuId) {
@@ -3664,22 +3711,8 @@
       closeAllMenus();
       if (isHidden) {
         target.classList.remove('hidden');
+        playRetroSound('click');
       }
-    }
-
-    function toggleXpAccountDropdown(event) {
-      event.stopPropagation();
-      const dd = document.getElementById('xpAccountDropdownMenu');
-      const isHidden = dd.classList.contains('hidden');
-      closeAllMenus();
-      if (isHidden) {
-        dd.classList.remove('hidden');
-      }
-    }
-
-    function closeXpAccountDropdown() {
-      const dd = document.getElementById('xpAccountDropdownMenu');
-      if (dd) dd.classList.add('hidden');
     }
 
     function closeAllMenus() {
@@ -3688,51 +3721,54 @@
       closeQuickRecipientMenu();
     }
 
-    function toggleQuickRecipientMenu(event) {
+    function toggleXpAccountDropdown(event) {
       if (event) event.stopPropagation();
-      const dd = document.getElementById('quickRecipientDropdown');
-      if (!dd) return;
-      const isHidden = dd.classList.contains('hidden');
-      closeQuickRecipientMenu();
-      if (isHidden) {
-        renderQuickRecipientList();
-        dd.classList.remove('hidden');
+      const menu = document.getElementById('xpAccountDropdownMenu');
+      if (!menu) return;
+      const wasHidden = menu.classList.contains('hidden');
+      closeAllMenus();
+      if (wasHidden) {
+        menu.classList.remove('hidden');
+        playRetroSound('click');
       }
     }
 
-    function closeQuickRecipientMenu() {
-      const dd = document.getElementById('quickRecipientDropdown');
-      if (dd) dd.classList.add('hidden');
+    function closeXpAccountDropdown() {
+      const menu = document.getElementById('xpAccountDropdownMenu');
+      if (menu) menu.classList.add('hidden');
     }
 
-    function renderQuickRecipientList() {
-      const listEl = document.getElementById('quickRecipientList');
-      if (!listEl) return;
+    function toggleQuickRecipientMenu(event) {
+      if (event) event.stopPropagation();
+      const menu = document.getElementById('quickRecipientDropdown');
+      const list = document.getElementById('quickRecipientList');
+      if (!menu || !list) return;
+
+      const wasHidden = menu.classList.contains('hidden');
+      if (!wasHidden) {
+        menu.classList.add('hidden');
+        return;
+      }
 
       const accounts = Array.isArray(state.accounts) ? state.accounts : [];
       const contacts = Array.isArray(state.addressBook) ? state.addressBook : [];
-      let html = '';
 
+      let html = '';
       if (accounts.length > 0) {
-        html += `<div class="bg-[#ece9d8] px-2.5 py-1 text-[10px] font-bold text-gray-700">กระเป๋าของคุณ (My Wallets / Accounts)</div>`;
+        html += `<div class="bg-[#ece9d8] px-2.5 py-1 text-[10px] font-bold text-[#003399]">กระเป๋าของฉัน (My Wallets)</div>`;
         html += accounts
           .map((acc, idx) => {
-            const isCurrentSender = idx === state.activeAccountIndex;
+            const isCurrent = acc.address === state.address;
             return `
               <div
-                onclick="selectRecipientAddress('${acc.address}', '${escapeHtml(acc.label).replace(/'/g, "\\'")}')"
-                class="px-2.5 py-1.5 text-[11px] cursor-pointer hover:bg-[#316ac5] hover:text-white group flex items-center justify-between gap-2"
+                onclick="selectQuickRecipient('${acc.address}', '${escapeHtml(acc.label)}')"
+                class="px-2.5 py-1.5 text-[11px] cursor-pointer hover:bg-[#316ac5] hover:text-white flex items-center justify-between gap-2"
               >
                 <div class="truncate">
-                  <div class="font-bold">
-                    ${escapeHtml(acc.label)}
-                    ${isCurrentSender ? '<span class="text-[9.5px] font-normal opacity-75">(กระเป๋าผู้ส่งปัจจุบัน)</span>' : ''}
-                  </div>
-                  <div class="font-mono text-[10px] text-gray-500 group-hover:text-blue-100">${acc.address.slice(0, 14)}...${acc.address.slice(-8)}</div>
+                  <div class="font-bold">${escapeHtml(acc.label)} ${isCurrent ? '(บัญชีปัจจุบัน)' : ''}</div>
+                  <div class="font-mono text-[9.5px] opacity-80">${acc.address.slice(0, 14)}...${acc.address.slice(-6)}</div>
                 </div>
-                <div class="shrink-0 font-mono text-right text-[10px]">
-                  <span class="font-bold">${formatNumber(acc.balance || 0)}</span> QUBIC
-                </div>
+                <span class="font-mono text-[10px] shrink-0">${formatNumber(acc.balance || 0)} QUBIC</span>
               </div>
             `;
           })
@@ -3740,36 +3776,55 @@
       }
 
       if (contacts.length > 0) {
-        html += `<div class="bg-[#ece9d8] px-2.5 py-1 text-[10px] font-bold text-gray-700">สมุดรายชื่อ (Address Book)</div>`;
+        html += `<div class="bg-[#ece9d8] px-2.5 py-1 text-[10px] font-bold text-emerald-900">รายชื่อในสมุดบันทึก (Address Book)</div>`;
         html += contacts
           .map(
             (c) => `
               <div
-                onclick="selectRecipientAddress('${c.address}', '${escapeHtml(c.label).replace(/'/g, "\\'")}')"
-                class="px-2.5 py-1.5 text-[11px] cursor-pointer hover:bg-[#316ac5] hover:text-white group"
+                onclick="selectQuickRecipient('${c.address}', '${escapeHtml(c.label)}')"
+                class="px-2.5 py-1.5 text-[11px] cursor-pointer hover:bg-[#316ac5] hover:text-white"
               >
                 <div class="font-bold">${escapeHtml(c.label)}</div>
-                <div class="font-mono text-[10px] text-gray-500 group-hover:text-blue-100">${c.address.slice(0, 14)}...${c.address.slice(-8)}</div>
+                <div class="font-mono text-[9.5px] opacity-80">${c.address.slice(0, 18)}...${c.address.slice(-6)}</div>
               </div>
             `
           )
           .join('');
       }
 
-      if (!html) {
-        html = `<div class="p-3 text-center text-gray-500 text-[11px]">ยังไม่มีรายชื่อกระเป๋า</div>`;
-      }
-
-      listEl.innerHTML = html;
+      list.innerHTML = html || `<div class="p-3 text-center text-gray-500 text-[11px]">ยังไม่มีรายการกระเป๋าปลายทาง</div>`;
+      menu.classList.remove('hidden');
+      playRetroSound('click');
     }
 
-    function selectRecipientAddress(addr, label) {
+    function closeQuickRecipientMenu() {
+      const menu = document.getElementById('quickRecipientDropdown');
+      if (menu) menu.classList.add('hidden');
+    }
+
+    function selectQuickRecipient(addr, label) {
       document.getElementById('sendToInput').value = addr;
-      const labelInput = document.getElementById('sendLabelInput');
-      if (labelInput && !labelInput.value.trim()) {
-        labelInput.value = `To: ${label}`;
+      const lblInput = document.getElementById('sendLabelInput');
+      if (lblInput && !lblInput.value) {
+        lblInput.value = `To: ${label}`;
       }
       closeQuickRecipientMenu();
+      playRetroSound('click');
+    }
+
+    document.addEventListener('click', () => closeAllMenus());
+
+    function toggleMinimizeMarketPanel() {
+      state.marketMinimized = !state.marketMinimized;
+      const panel = document.getElementById('xpLeftMarketPanel');
+      const taskBtn = document.getElementById('taskbarMarketBtn');
+      if (panel) {
+        panel.classList.toggle('hidden', Boolean(state.marketMinimized));
+      }
+      if (taskBtn) {
+        taskBtn.classList.toggle('active-tab', !Boolean(state.marketMinimized));
+      }
+      saveState();
       playRetroSound('click');
     }
 
@@ -3784,18 +3839,134 @@
         win.classList.remove('hidden');
         taskBtn.classList.add('active-tab');
       }
+      saveState();
+      playRetroSound('click');
     }
 
     function toggleMaximizeWindow() {
       state.maximized = !state.maximized;
       const win = document.getElementById('walletWindow');
       if (state.maximized) {
+        win.style.transform = '';
+        win.dataset.dragX = '0';
+        win.dataset.dragY = '0';
         win.classList.remove('max-w-[780px]');
         win.classList.add('max-w-full', 'h-[calc(100vh-52px)]');
       } else {
         win.classList.add('max-w-[780px]');
         win.classList.remove('max-w-full', 'h-[calc(100vh-52px)]');
       }
+      saveState();
+      playRetroSound('click');
+    }
+
+    // =========================================================================
+    // 8A. Draggable XP Windows (Drag Titlebar to Move & Save Position)
+    // =========================================================================
+    let topWindowZIndex = 25;
+
+    function bringWindowToFront(winEl) {
+      if (!winEl) return;
+      topWindowZIndex += 1;
+      winEl.style.zIndex = String(topWindowZIndex);
+    }
+
+    function makeXpWindowDraggable(winId, handleId, posKey) {
+      const winEl = document.getElementById(winId);
+      const handleEl = document.getElementById(handleId);
+      if (!winEl || !handleEl) return;
+
+      const savedPos = state.windowPositions && state.windowPositions[posKey];
+      if (savedPos && typeof savedPos.x === 'number' && typeof savedPos.y === 'number') {
+        winEl.dataset.dragX = String(savedPos.x);
+        winEl.dataset.dragY = String(savedPos.y);
+        winEl.style.transform = `translate3d(${savedPos.x}px, ${savedPos.y}px, 0)`;
+      } else {
+        winEl.dataset.dragX = '0';
+        winEl.dataset.dragY = '0';
+      }
+
+      winEl.addEventListener('mousedown', () => bringWindowToFront(winEl));
+      winEl.addEventListener('touchstart', () => bringWindowToFront(winEl), { passive: true });
+
+      let isDragging = false;
+      let startClientX = 0;
+      let startClientY = 0;
+      let originX = 0;
+      let originY = 0;
+
+      function onDragStart(clientX, clientY) {
+        if (winId === 'walletWindow' && state.maximized) return;
+        isDragging = true;
+        bringWindowToFront(winEl);
+        startClientX = clientX;
+        startClientY = clientY;
+        originX = Number(winEl.dataset.dragX || 0);
+        originY = Number(winEl.dataset.dragY || 0);
+      }
+
+      function onDragMove(clientX, clientY) {
+        if (!isDragging) return;
+        const nextX = originX + (clientX - startClientX);
+        const nextY = originY + (clientY - startClientY);
+        winEl.dataset.dragX = String(nextX);
+        winEl.dataset.dragY = String(nextY);
+        winEl.style.transform = `translate3d(${nextX}px, ${nextY}px, 0)`;
+      }
+
+      function onDragEnd() {
+        if (!isDragging) return;
+        isDragging = false;
+        if (!state.windowPositions) state.windowPositions = {};
+        state.windowPositions[posKey] = {
+          x: Number(winEl.dataset.dragX || 0),
+          y: Number(winEl.dataset.dragY || 0)
+        };
+        saveState();
+      }
+
+      handleEl.addEventListener('mousedown', (e) => {
+        if (e.button !== 0) return;
+        e.preventDefault();
+        onDragStart(e.clientX, e.clientY);
+      });
+      window.addEventListener('mousemove', (e) => {
+        onDragMove(e.clientX, e.clientY);
+      });
+      window.addEventListener('mouseup', onDragEnd);
+
+      handleEl.addEventListener(
+        'touchstart',
+        (e) => {
+          if (e.touches.length !== 1) return;
+          onDragStart(e.touches[0].clientX, e.touches[0].clientY);
+        },
+        { passive: true }
+      );
+      window.addEventListener(
+        'touchmove',
+        (e) => {
+          if (!isDragging || e.touches.length !== 1) return;
+          onDragMove(e.touches[0].clientX, e.touches[0].clientY);
+        },
+        { passive: true }
+      );
+      window.addEventListener('touchend', onDragEnd);
+    }
+
+    function resetXpWindowPositions() {
+      state.windowPositions = {};
+      ['xpLeftMarketPanel', 'walletWindow'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) {
+          el.dataset.dragX = '0';
+          el.dataset.dragY = '0';
+          el.style.transform = '';
+        }
+      });
+      saveState();
+      playRetroSound('click');
+      setStatus('รีเซ็ตตำแหน่งหน้าต่างกลับสู่ค่าเริ่มต้นแล้ว');
     }
 
     function openSendModal() {
@@ -4263,6 +4434,16 @@
       if (state.wallpaper) {
         applyWallpaperStyle(state.wallpaper);
       }
+      if (state.marketMinimized) {
+        document.getElementById('xpLeftMarketPanel')?.classList.add('hidden');
+        document.getElementById('taskbarMarketBtn')?.classList.remove('active-tab');
+      }
+      if (state.minimized) {
+        document.getElementById('walletWindow')?.classList.add('hidden');
+        document.getElementById('taskbarWalletBtn')?.classList.remove('active-tab');
+      }
+      makeXpWindowDraggable('xpLeftMarketPanel', 'marketWindowTitlebar', 'market');
+      makeXpWindowDraggable('walletWindow', 'walletWindowTitlebar', 'wallet');
       document.getElementById('soundCheck').textContent = state.soundEnabled ? '✓' : '';
       document.getElementById('autoRefreshCheck').textContent = state.autoRefresh ? '✓' : '';
 
