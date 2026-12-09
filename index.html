@@ -1269,14 +1269,34 @@
         >
           🎨
         </button>
-        <button
-          type="button"
-          onclick="syncQubicNetwork(true)"
-          class="bg-[#182634] hover:bg-[#223548] border border-[#2d455c] text-slate-200 px-2.5 py-1.5 rounded-md"
-          title="Sync Mainnet RPC"
+        <a
+          href="https://wallet.qubic.org/"
+          target="_blank"
+          rel="noopener"
+          onclick="playRetroSound('click')"
+          class="bg-[#182634] hover:bg-[#223548] border border-[#2d455c] p-1.5 rounded-md inline-flex items-center justify-center transition group"
+          title="เปิดเว็บกระเป๋าเงินทางการของ Qubic (https://wallet.qubic.org/)"
         >
-          ↻
-        </button>
+          <span class="relative w-5 h-5 inline-flex items-center justify-center group-hover:scale-110 transition-transform">
+            <svg viewBox="0 0 64 64" class="w-5 h-5">
+              <defs>
+                <radialGradient id="modGlobeGrad" cx="35%" cy="30%" r="70%">
+                  <stop offset="0%" stop-color="#8be9ff" />
+                  <stop offset="45%" stop-color="#1982e8" />
+                  <stop offset="100%" stop-color="#072c6b" />
+                </radialGradient>
+              </defs>
+              <circle cx="32" cy="32" r="28" fill="url(#modGlobeGrad)" stroke="#a5f3fc" stroke-width="2.5" />
+              <ellipse cx="32" cy="32" rx="13" ry="28" fill="none" stroke="#c7f4ff" stroke-width="2" />
+              <line x1="4" y1="32" x2="60" y2="32" stroke="#c7f4ff" stroke-width="2" />
+              <path d="M9 20 Q32 25 55 20" fill="none" stroke="#c7f4ff" stroke-width="1.6" />
+              <path d="M9 44 Q32 39 55 44" fill="none" stroke="#c7f4ff" stroke-width="1.6" />
+            </svg>
+            <svg class="w-2.5 h-2.5 absolute -bottom-0.5 -right-0.5">
+              <use href="#qubic-logo-coin"></use>
+            </svg>
+          </span>
+        </a>
       </div>
     </header>
 
