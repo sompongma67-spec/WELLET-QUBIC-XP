@@ -2280,23 +2280,121 @@
       }
     }
 
-    function updateSecurityButtonsUI() {
-      const hasPw = Boolean(state.encryptedVault);
-      const xpBtn = document.getElementById('xpLockHeaderBtn');
-      const modBtn = document.getElementById('modernLockHeaderBtn');
-      const menuLbl = document.getElementById('passwordMenuLabel');
+    function openPasswordModal() {
+      closeAllMenus();
+      document.getElementById('pwErrorBox').classList.add('hidden');
+      document.getElementById('newMasterPwInput').value = '';
+      document.getElementById('confirmMasterPwInput').value = '';
+      const remBtn = document.getElementById('removePwBtn');
+      if (remBtn) {
+        remBtn.classList.toggle('hidden', !Boolean(state.encryptedVault));
+      }
+      document.getElementById('passwordModal').classList.remove('hidden');
+      playRetroSound('click');
+    }
 
-      if (xpBtn) {
-        xpBtn.textContent = hasPw ? '🔒 ล็อกกระเป๋า' : '🔓 ตั้งรหัสผ่าน';
+    async function handleSaveMasterPassword(event) {
+      event.preventDefault();
+      const errBox = document.getElementById('pwErrorBox');
+      errBox.classList.add('hidden');
+      const pw1 = document.getElementById('newMasterPwInput').value;
+      const pw2 = document.getElementById('confirmMasterPwInput').value;
+
+      if (pw1.length < 4) {
+        errBox.textContent = 'รหัสผ่านต้องมีอย่างน้อย 4 ตัวอักษร';
+        errBox.classList.remove('hidden');
+        return;
       }
-      if (modBtn) {
-        modBtn.title = hasPw ? 'ล็อกกระเป๋า (Lock Wallet)' : 'ตั้งรหัสผ่าน (Set Password)';
-        modBtn.classList.toggle('text-[#23d3ee]', hasPw);
+      if (pw1 !== pw2) {
+        errBox.textContent = 'รหัสผ่านทั้งสองช่องไม่ตรงกัน กรุณากรอกใหม่';
+        errBox.classList.remove('hidden');
+        return;
       }
-      if (menuLbl) {
-        menuLbl.textContent = hasPw
-          ? '🔑 Change / Remove Master Password...'
-          : '🔒 Set Master Password (Encrypt Seeds)...';
+
+      try {
+        syncActiveAccountFromTopState();
+        const vault = await encryptSeedsVault(pw1, state.accounts);
+        sessionMasterPassword = pw1;
+        state.encryptedVault = vault;
+        persistSanitizedState();
+        updateSecurityButtonsUI();
+        closeModal('passwordModal');
+        playRetroSound('coin');
+        setStatus('🔒 ตั้งรหัสผ่านและเข้ารหัส Seed 55 ตัวอักษรด้วย AES-256-GCM เรียบร้อยแล้ว');
+      } catch (err) {
+        errBox.textContent = 'เกิดข้อผิดพลาดในการเข้ารหัส: ' + (err.message || err);
+        errBox.classList.remove('hidden');
+      }
+    }
+
+    function removeMasterPassword() {
+      sessionMasterPassword = null;
+      delete state.encryptedVault;
+      persistSanitizedState();
+      updateSecurityButtonsUI();
+      closeModal('passwordModal');
+      playRetroSound('click');
+      setStatus('ยกเลิกการล็อกรหัสผ่านเรียบร้อยแล้ว');
+    }
+
+    function lockWalletNow() {
+      closeAllMenus();
+      if (!state.encryptedVault) {
+        openPasswordModal();
+        return;
+      }
+      isWalletLocked = true;
+      sessionMasterPassword = null;
+      state.seed = '';
+      if (Array.isArray(state.accounts)) {
+        state.accounts.forEach((a) => {
+          a.seed = '';
+        });
+      }
+      renderAll();
+      document.getElementById('unlockErrorBox').classList.add('hidden');
+      document.getElementById('unlockPwInput').value = '';
+      document.getElementById('walletLockScreen').classList.remove('hidden');
+      setTimeout(() => document.getElementById('unlockPwInput')?.focus(), 80);
+      playRetroSound('click');
+      setStatus('🔒 ล็อกกระเป๋าและล้าง Seed ออกจากหน่วยความจำเรียบร้อยแล้ว');
+    }
+
+    async function handleUnlockWallet(event) {
+      event.preventDefault();
+      const errBox = document.getElementById('unlockErrorBox');
+      errBox.classList.add('hidden');
+      const pw = document.getElementById('unlockPwInput').value;
+
+      if (!state.encryptedVault) {
+        isWalletLocked = false;
+        document.getElementById('walletLockScreen').classList.add('hidden');
+        return;
+      }
+
+      try {
+        const decryptedList = await decryptSeedsVault(pw, state.encryptedVault);
+        sessionMasterPassword = pw;
+        isWalletLocked = false;
+        if (Array.isArray(decryptedList) && Array.isArray(state.accounts)) {
+          decryptedList.forEach((item) => {
+            const match = state.accounts.find((a) => a.address === item.address);
+            if (match) match.seed = item.seed || '';
+          });
+          const activeAcc = state.accounts[state.activeAccountIndex];
+          if (activeAcc) state.seed = activeAcc.seed || '';
+        }
+        document.getElementById('walletLockScreen').classList.add('hidden');
+        renderAll();
+        applyUiVersion();
+        fetchQubicMarketData(false);
+        await window.onQubicCryptoReady?.();
+        syncQubicNetwork(false);
+        playRetroSound('coin');
+        setStatus('🔓 ปลดล็อกกระเป๋าและถอดรหัส Seed สำเร็จ');
+      } catch (_) {
+        errBox.textContent = '❌ รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง';
+        errBox.classList.remove('hidden');
       }
     }
 
