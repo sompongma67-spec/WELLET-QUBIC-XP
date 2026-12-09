@@ -514,7 +514,7 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      z-index: 100;
+      z-index: 9999 !important;
       padding: 12px;
     }
 
@@ -1262,128 +1262,142 @@
   <!-- ===================================================================== -->
   <!-- VIEW 2: MODERN QUBIC WALLET EDITION (v4.26.4 - wallet.qubic.org UI)   -->
   <!-- ===================================================================== -->
-  <section id="modernEditionView" class="hidden min-h-screen flex flex-col bg-[#0d161f] text-[#e6eef5]">
+  <section id="modernEditionView" class="hidden min-h-screen flex flex-col bg-[#141f27] text-[#e6eef5]">
     <!-- Top Header Bar -->
     <header class="h-14 bg-[#0b131b] border-b border-[#1c2a38] px-4 flex items-center justify-between sticky top-0 z-40">
       <div class="flex items-center gap-3">
-        <button type="button" onclick="toggleModernMobileNav()" class="lg:hidden text-slate-300 hover:text-white p-1.5 rounded hover:bg-[#16232f]">
-          ☰
+        <button type="button" onclick="toggleModernMobileNav()" class="text-slate-300 hover:text-white p-1.5 rounded hover:bg-[#16232f]" title="Toggle Sidebar">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
         </button>
         <button
           type="button"
           onclick="switchUiVersion('xp')"
-          class="bg-[#182634] hover:bg-[#223548] border border-[#2d455c] text-cyan-300 text-xs font-medium px-3 py-1.5 rounded-md flex items-center gap-1.5 transition"
-          title="พลิกกลับไปหน้าต่าง Windows XP Retro (v0.1.0)"
+          class="bg-[#162432] hover:bg-[#1f3245] border border-[#283c4f] text-[#23d3ee] text-xs font-medium px-2.5 py-1 rounded flex items-center gap-1 transition"
+          title="สลับกลับไปหน้าต่าง Windows XP Retro (v0.1.0)"
         >
-          <span>← กลับโหมด Windows XP</span>
+          <span>← XP Mode</span>
         </button>
       </div>
 
-      <!-- Center Brand Logo -->
+      <!-- Center Brand Logo (Exact two vertical Qubic bars + "qubic wallet") -->
       <div class="flex items-center gap-2">
-        <svg class="w-6 h-6"><use href="#qubic-logo-coin"></use></svg>
-        <span class="text-lg font-bold tracking-tight text-white">qubic <span class="text-[#23d3ee] font-normal">wallet</span></span>
+        <svg viewBox="0 0 28 28" class="w-6 h-6">
+          <rect x="6" y="4" width="5.5" height="15" rx="1" fill="#ffffff" />
+          <rect x="15.5" y="4" width="5.5" height="20" rx="1" fill="#ffffff" />
+        </svg>
+        <span class="text-[19px] font-bold tracking-tight text-white">qubic <span class="text-[#23d3ee] font-normal">wallet</span></span>
       </div>
 
-      <!-- Right Tick & Quick Actions -->
-      <div class="flex items-center gap-3 text-xs">
-        <div class="hidden sm:flex items-center gap-1.5 bg-[#121e2a] border border-[#1f3142] px-3 py-1.5 rounded-md font-mono text-slate-300">
-          <span class="text-slate-400">Tick:</span>
-          <span id="modernHeaderTick" class="text-white font-semibold">93,095,838(Ep 242)</span>
+      <!-- Right Tick & Exact Official Icons (Tick + Lock + Hammer/Governance + Globe) -->
+      <div class="flex items-center gap-3.5 text-xs">
+        <div class="hidden sm:flex items-center gap-1 font-mono text-[13px] text-white">
+          <span class="text-slate-300">Tick:</span>
+          <span id="modernHeaderTick" class="text-white font-semibold">93,164,244(25s)</span>
         </div>
+
+        <!-- Lock / Password Icon -->
         <button
           type="button"
           id="modernLockHeaderBtn"
           onclick="handleHeaderSecurityClick()"
-          class="bg-[#182634] hover:bg-[#223548] border border-[#2d455c] text-amber-300 px-2.5 py-1.5 rounded-md flex items-center gap-1"
+          class="text-white hover:text-[#23d3ee] p-1.5 rounded hover:bg-[#162432] transition"
           title="ตั้งรหัสผ่านเข้ารหัส Seed หรือล็อกกระเป๋า"
         >
-          <span>🔓</span>
-          <span class="hidden md:inline">Set Password</span>
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M5 9V7a5 5 0 0110 0v2a2 2 0 012 2v5a2 2 0 01-2 2H5a2 2 0 01-2-2v-5a2 2 0 012-2zm8-2v2H7V7a3 3 0 016 0z" clip-rule="evenodd" />
+          </svg>
         </button>
+
+        <!-- Governance / Quorum Gavel Icon -->
         <button
           type="button"
-          onclick="openWallpaperModal()"
-          class="bg-[#182634] hover:bg-[#223548] border border-[#2d455c] text-cyan-300 px-2.5 py-1.5 rounded-md"
-          title="เปลี่ยนพื้นหลัง"
+          onclick="openIdentityModal('generate')"
+          class="text-white hover:text-[#23d3ee] p-1.5 rounded hover:bg-[#162432] transition"
+          title="Seed / Keys & Quorum"
         >
-          🎨
+          <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M13.5 3.5l7 7-2.1 2.1-7-7 2.1-2.1zm-3.5 3.5l7 7-2.1 2.1-7-7L10 7zm-5.6 9.8l5.6-5.6 2.1 2.1-5.6 5.6-2.1-2.1zM3 20h12v2H3v-2z" />
+          </svg>
         </button>
+
+        <!-- Globe Icon -> Opens Official wallet.qubic.org -->
         <a
           href="https://wallet.qubic.org/"
           target="_blank"
           rel="noopener"
           onclick="playRetroSound('click')"
-          class="bg-[#182634] hover:bg-[#223548] border border-[#2d455c] p-1.5 rounded-md inline-flex items-center justify-center transition group"
+          class="text-white hover:text-[#23d3ee] p-1.5 rounded hover:bg-[#162432] transition inline-flex items-center justify-center"
           title="เปิดเว็บกระเป๋าเงินทางการของ Qubic (https://wallet.qubic.org/)"
         >
-          <span class="relative w-5 h-5 inline-flex items-center justify-center group-hover:scale-110 transition-transform">
-            <svg viewBox="0 0 64 64" class="w-5 h-5">
-              <defs>
-                <radialGradient id="modGlobeGrad" cx="35%" cy="30%" r="70%">
-                  <stop offset="0%" stop-color="#8be9ff" />
-                  <stop offset="45%" stop-color="#1982e8" />
-                  <stop offset="100%" stop-color="#072c6b" />
-                </radialGradient>
-              </defs>
-              <circle cx="32" cy="32" r="28" fill="url(#modGlobeGrad)" stroke="#a5f3fc" stroke-width="2.5" />
-              <ellipse cx="32" cy="32" rx="13" ry="28" fill="none" stroke="#c7f4ff" stroke-width="2" />
-              <line x1="4" y1="32" x2="60" y2="32" stroke="#c7f4ff" stroke-width="2" />
-              <path d="M9 20 Q32 25 55 20" fill="none" stroke="#c7f4ff" stroke-width="1.6" />
-              <path d="M9 44 Q32 39 55 44" fill="none" stroke="#c7f4ff" stroke-width="1.6" />
-            </svg>
-            <svg class="w-2.5 h-2.5 absolute -bottom-0.5 -right-0.5">
-              <use href="#qubic-logo-coin"></use>
-            </svg>
-          </span>
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="9.5" />
+            <ellipse cx="12" cy="12" rx="4.5" ry="9.5" />
+            <line x1="2.5" y1="12" x2="21.5" y2="12" />
+            <path d="M4.5 7.5c2.2 1 4.8 1.5 7.5 1.5s5.3-.5 7.5-1.5" />
+            <path d="M4.5 16.5c2.2-1 4.8-1.5 7.5-1.5s5.3.5 7.5 1.5" />
+          </svg>
         </a>
       </div>
     </header>
 
     <div class="flex-1 flex">
-      <!-- Left Navigation Sidebar -->
-      <aside id="modernSidebar" class="hidden lg:flex w-60 bg-[#0b131b] border-r border-[#1c2a38] flex-col justify-between shrink-0 z-30">
-        <nav class="py-3 space-y-0.5">
+      <!-- Left Navigation Sidebar (Exact 9 Menu Items from Official v4.26.4) -->
+      <aside id="modernSidebar" class="hidden lg:flex w-60 bg-[#0d1720] border-r border-[#1b2834] flex-col justify-between shrink-0 z-30">
+        <nav class="py-4 space-y-1">
           <div id="modNavDashboard" onclick="setModernTab('dashboard')" class="modern-sidebar-item active">
-            <span>🏠</span><span>Dashboard</span>
+            <svg class="w-4 h-4 text-[#23d3ee]" fill="currentColor" viewBox="0 0 20 20"><path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"/></svg>
+            <span>Dashboard</span>
           </div>
           <div onclick="openSendModal()" class="modern-sidebar-item">
-            <span>💸</span><span>Payment</span>
+            <svg class="w-4 h-4 text-[#23d3ee]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/></svg>
+            <span>Payment</span>
           </div>
           <div id="modNavTransactions" onclick="setModernTab('transactions')" class="modern-sidebar-item">
-            <span>🏛️</span><span>Transactions</span>
+            <svg class="w-4 h-4 text-[#23d3ee]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 10h18M5 10v8M9 10v8M15 10v8M19 10v8M2 20h20M12 3l10 5H2l10-5z"/></svg>
+            <span>Transactions</span>
           </div>
           <div onclick="openQrModal()" class="modern-sidebar-item">
-            <span>📱</span><span>Receive / QR</span>
+            <svg class="w-4 h-4 text-[#23d3ee]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M15 15l4 4"/></svg>
+            <span>Qearn</span>
           </div>
           <div onclick="openAddressBookModal()" class="modern-sidebar-item">
-            <span>📒</span><span>Address Book</span>
+            <svg class="w-4 h-4 text-[#23d3ee]" fill="currentColor" viewBox="0 0 20 20"><path d="M9 2a2 2 0 00-2 2v1H5a2 2 0 00-2 2v7a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2V4a2 2 0 00-2-2H9z"/></svg>
+            <span>Assets</span>
           </div>
           <div onclick="openIdentityModal('generate')" class="modern-sidebar-item">
-            <span>🔑</span><span>Seed / Identity</span>
+            <svg class="w-4 h-4 text-[#23d3ee]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M11 4H4a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 013 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+            <span>Sign Message</span>
           </div>
           <div onclick="exportWalletBackup()" class="modern-sidebar-item">
-            <span>💾</span><span>Backup JSON</span>
+            <svg class="w-4 h-4 text-[#23d3ee]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M17 7h4v4"/></svg>
+            <span>IPO</span>
+          </div>
+          <div onclick="openPasswordModal()" class="modern-sidebar-item">
+            <svg class="w-4 h-4 text-[#23d3ee]" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M11.49 3.17c-.38-1.56-2.6-1.56-2.98 0a1.532 1.532 0 01-2.286.948c-1.372-.836-2.942.734-2.106 2.106.54.886.061 2.042-.947 2.287-1.561.379-1.561 2.6 0 2.978a1.532 1.532 0 01.947 2.287c-.836 1.372.734 2.942 2.106 2.106a1.532 1.532 0 012.287.947c.379 1.561 2.6 1.561 2.978 0a1.533 1.533 0 012.287-.947c1.372.836 2.942-.734 2.106-2.106a1.533 1.533 0 01.947-2.287c1.561-.379 1.561-2.6 0-2.978a1.532 1.532 0 01-.947-2.287c.836-1.372-.734-2.942-2.106-2.106a1.532 1.532 0 01-2.287-.947zM10 13a3 3 0 100-6 3 3 0 000 6z" clip-rule="evenodd"/></svg>
+            <span>Settings</span>
           </div>
           <div onclick="openAboutModal()" class="modern-sidebar-item">
-            <span>❓</span><span>Support</span>
+            <svg class="w-4 h-4 text-[#23d3ee]" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+            <span>Support</span>
           </div>
         </nav>
 
-        <div class="p-4 border-t border-[#1c2a38] space-y-3 text-center">
+        <div class="p-4 space-y-3 text-center">
           <button
             type="button"
             onclick="switchUiVersion('xp')"
-            class="w-full py-2 px-3 rounded-lg bg-[#162432] hover:bg-[#1f3245] text-[#23d3ee] text-xs font-semibold transition"
+            class="w-full py-1.5 px-3 text-[#23d3ee] hover:underline text-xs font-medium transition"
           >
-            Theme Switch (XP Retro)
+            Theme Switch
           </button>
-          <div class="text-[11px] text-slate-400">
+          <div class="text-[11px] text-slate-400 leading-relaxed">
             <div>Version 4.26.4</div>
             <a href="https://wallet.qubic.org/" target="_blank" rel="noopener" class="text-[#23d3ee] hover:underline">© qubic.org</a>
           </div>
-          <div class="bg-[#101c26] border border-[#1f3344] rounded-md py-1.5 px-2.5 text-[11px] text-slate-300 flex items-center justify-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-[#23d3ee] animate-pulse"></span>
+          <div class="bg-[#0e1922] border border-[#1f3140] rounded-lg py-2 px-3 text-xs text-slate-200 flex items-center justify-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#23d3ee]"></span>
             <span>All systems operational</span>
           </div>
         </div>
@@ -1392,10 +1406,10 @@
       <!-- Main Modern Dashboard Content -->
       <div class="flex-1 p-5 sm:p-8 max-w-6xl mx-auto w-full space-y-6">
         <div class="flex flex-wrap items-start justify-between gap-4">
-          <h1 id="modernAddressesHeader" class="text-2xl font-bold text-white">Addresses (1/15)</h1>
-          <div class="text-right text-xs font-mono">
-            <div id="modernBqubicRateHeader" class="text-slate-200 font-semibold">$270 / bQUBIC</div>
-            <div id="modernMarketCapHeader" class="text-slate-400">~ $48,330,000 MC</div>
+          <h1 id="modernAddressesHeader" class="text-[22px] font-bold text-white">Addresses (1/15)</h1>
+          <div class="text-right text-xs font-mono leading-relaxed">
+            <div id="modernBqubicRateHeader" class="text-slate-100 font-semibold">$271 / bQUBIC</div>
+            <div id="modernMarketCapHeader" class="text-slate-400">~ $48,711,904 MC</div>
           </div>
         </div>
 
@@ -1405,8 +1419,8 @@
             id="modernSearchInput"
             type="text"
             oninput="renderModernView()"
-            placeholder="Search transactions or address..."
-            class="w-full bg-[#15202b] border border-[#243445] focus:border-[#23d3ee] rounded-lg px-4 py-3 text-sm text-white placeholder-slate-400 outline-none"
+            placeholder="Search"
+            class="w-full bg-[#1a2631] border border-[#2a3846] focus:border-[#23d3ee] rounded-md px-4 py-3 text-sm text-white placeholder-slate-400 outline-none"
           />
         </div>
 
@@ -1416,38 +1430,39 @@
             <button
               type="button"
               onclick="openIdentityModal('generate')"
-              class="bg-[#23d3ee] hover:bg-[#3be0fa] text-[#06131c] font-semibold text-sm px-4 py-2 rounded-lg flex items-center gap-2 shadow transition"
+              class="bg-[#23d3ee] hover:bg-[#3be0fa] text-[#06131c] font-semibold text-xs px-4 py-2.5 rounded-md flex items-center gap-2 shadow transition"
             >
-              <span>+</span>
+              <span class="w-4 h-4 rounded-full bg-[#06131c] text-[#23d3ee] inline-flex items-center justify-center font-bold text-xs">+</span>
               <span>Add Address</span>
             </button>
 
-            <label class="inline-flex items-center gap-2 text-sm text-slate-300 cursor-pointer">
-              <input id="modernShowTableToggle" type="checkbox" onchange="renderModernView()" class="accent-[#23d3ee] w-4 h-4 rounded" />
+            <label class="inline-flex items-center gap-2.5 text-xs text-slate-200 cursor-pointer">
+              <input id="modernShowTableToggle" type="checkbox" onchange="renderModernView()" class="sr-only peer" />
+              <span class="w-9 h-5 bg-[#2a3846] rounded-full relative transition peer-checked:bg-[#23d3ee] after:content-[''] after:absolute after:top-0.5 after:left-0.5 after:w-4 after:h-4 after:bg-slate-300 peer-checked:after:bg-[#06131c] after:rounded-full after:transition-all peer-checked:after:translate-x-4"></span>
               <span>Show table</span>
             </label>
           </div>
 
           <div class="text-right">
-            <div class="text-xs text-slate-400 flex items-center justify-end gap-1.5">
+            <div class="text-xs text-slate-300 flex items-center justify-end gap-1.5">
               <span>Balance in USD</span>
-              <span>👁️</span>
+              <span class="text-slate-400">⊘</span>
             </div>
-            <div id="modernTotalBalanceSummary" class="text-sm font-bold text-white mt-0.5">
-              0 QUBIC / $0.00
+            <div id="modernTotalBalanceSummary" class="text-xs font-bold text-white mt-0.5">
+              0 QUBIC <span class="text-slate-400 font-normal">/ $0.00</span>
             </div>
           </div>
         </div>
 
-        <!-- Cards Grid (Up to 15 Accounts) -->
+        <!-- Cards Grid (Up to 15 Accounts - Exact v4.26.4 Card Design) -->
         <div id="modernCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           <!-- Populated dynamically by renderModernView() -->
         </div>
 
         <!-- Optional Address Table View -->
-        <div id="modernAddressTableWrap" class="hidden bg-[#121c26] border border-[#223140] rounded-xl overflow-x-auto">
+        <div id="modernAddressTableWrap" class="hidden bg-[#0f1922] border border-[#1f2e3d] rounded-xl overflow-x-auto">
           <table class="w-full text-left text-xs">
-            <thead class="bg-[#16222f] text-slate-400 border-b border-[#223140]">
+            <thead class="bg-[#14222e] text-slate-400 border-b border-[#1f2e3d]">
               <tr>
                 <th class="px-4 py-3">Account</th>
                 <th class="px-4 py-3">Qubic Identity</th>
@@ -1456,19 +1471,19 @@
                 <th class="px-4 py-3 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody id="modernAddressTableBody" class="divide-y divide-[#1c2a38]"></tbody>
+            <tbody id="modernAddressTableBody" class="divide-y divide-[#1a2734]"></tbody>
           </table>
         </div>
 
-        <!-- Recent Mainnet Transactions Section -->
-        <div id="modernTxSection" class="bg-[#121c26] border border-[#223140] rounded-xl overflow-hidden">
-          <div class="px-5 py-3.5 border-b border-[#223140] flex items-center justify-between">
+        <!-- Recent Mainnet Transactions Section (Shown when Transactions tab is clicked or searched) -->
+        <div id="modernTxSection" class="hidden bg-[#0f1922] border border-[#1f2e3d] rounded-xl overflow-hidden">
+          <div class="px-5 py-3.5 border-b border-[#1f2e3d] flex items-center justify-between">
             <span class="font-semibold text-sm text-white">Recent Mainnet Transactions</span>
             <span id="modernTxCountBadge" class="text-xs text-slate-400">0 transactions</span>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left text-xs">
-              <thead class="bg-[#16222f] text-slate-400 border-b border-[#223140]">
+              <thead class="bg-[#14222e] text-slate-400 border-b border-[#1f2e3d]">
                 <tr>
                   <th class="px-4 py-2.5">Status</th>
                   <th class="px-4 py-2.5">Date / Tick</th>
@@ -1476,7 +1491,7 @@
                   <th class="px-4 py-2.5 text-right">Amount</th>
                 </tr>
               </thead>
-              <tbody id="modernTxTableBody" class="divide-y divide-[#1c2a38]"></tbody>
+              <tbody id="modernTxTableBody" class="divide-y divide-[#1a2734]"></tbody>
             </table>
           </div>
         </div>
@@ -2265,107 +2280,23 @@
       }
     }
 
-    function openPasswordModal() {
-      closeAllMenus();
-      document.getElementById('pwErrorBox').classList.add('hidden');
-      document.getElementById('newMasterPwInput').value = '';
-      document.getElementById('confirmMasterPwInput').value = '';
-      const remBtn = document.getElementById('removePwBtn');
-      if (remBtn) {
-        remBtn.classList.toggle('hidden', !state.encryptedVault);
+    function updateSecurityButtonsUI() {
+      const hasPw = Boolean(state.encryptedVault);
+      const xpBtn = document.getElementById('xpLockHeaderBtn');
+      const modBtn = document.getElementById('modernLockHeaderBtn');
+      const menuLbl = document.getElementById('passwordMenuLabel');
+
+      if (xpBtn) {
+        xpBtn.textContent = hasPw ? '🔒 ล็อกกระเป๋า' : '🔓 ตั้งรหัสผ่าน';
       }
-      document.getElementById('passwordModal').classList.remove('hidden');
-      playRetroSound('click');
-    }
-
-    async function handleSaveMasterPassword(event) {
-      event.preventDefault();
-      const pw1 = document.getElementById('newMasterPwInput').value;
-      const pw2 = document.getElementById('confirmMasterPwInput').value;
-      const errBox = document.getElementById('pwErrorBox');
-      errBox.classList.add('hidden');
-
-      if (pw1.length < 4) {
-        errBox.textContent = 'รหัสผ่านต้องมีความยาวอย่างน้อย 4 ตัวอักษร';
-        errBox.classList.remove('hidden');
-        return;
+      if (modBtn) {
+        modBtn.title = hasPw ? 'ล็อกกระเป๋า (Lock Wallet)' : 'ตั้งรหัสผ่าน (Set Password)';
+        modBtn.classList.toggle('text-[#23d3ee]', hasPw);
       }
-      if (pw1 !== pw2) {
-        errBox.textContent = 'รหัสผ่านทั้ง 2 ช่องไม่ตรงกัน กรุณากรอกใหม่';
-        errBox.classList.remove('hidden');
-        return;
-      }
-
-      syncActiveAccountFromTopState();
-      const vault = await encryptSeedsVault(pw1, state.accounts);
-      sessionMasterPassword = pw1;
-      state.encryptedVault = vault;
-      persistSanitizedState();
-      updateSecurityButtonsUI();
-      closeModal('passwordModal');
-      playRetroSound('coin');
-      setStatus('ตั้งรหัสผ่านและเข้ารหัส Seed 55 ตัวอักษรด้วย AES-256-GCM สำเร็จ!');
-    }
-
-    function removeMasterPassword() {
-      sessionMasterPassword = null;
-      delete state.encryptedVault;
-      persistSanitizedState();
-      updateSecurityButtonsUI();
-      closeModal('passwordModal');
-      playRetroSound('click');
-      setStatus('ยกเลิกการตั้งรหัสผ่านกระเป๋าแล้ว');
-    }
-
-    function lockWalletNow() {
-      closeAllMenus();
-      if (!state.encryptedVault) {
-        openPasswordModal();
-        return;
-      }
-      syncActiveAccountFromTopState();
-      sessionMasterPassword = null;
-      isWalletLocked = true;
-      state.seed = '';
-      if (Array.isArray(state.accounts)) {
-        state.accounts.forEach((a) => {
-          a.seed = '';
-        });
-      }
-      renderAll();
-      document.getElementById('unlockErrorBox').classList.add('hidden');
-      document.getElementById('unlockPwInput').value = '';
-      document.getElementById('walletLockScreen').classList.remove('hidden');
-      setTimeout(() => document.getElementById('unlockPwInput')?.focus(), 50);
-    }
-
-    async function handleUnlockWallet(event) {
-      event.preventDefault();
-      const pw = document.getElementById('unlockPwInput').value;
-      const errBox = document.getElementById('unlockErrorBox');
-      errBox.classList.add('hidden');
-
-      try {
-        const decryptedPairs = await decryptSeedsVault(pw, state.encryptedVault);
-        sessionMasterPassword = pw;
-        isWalletLocked = false;
-
-        if (Array.isArray(state.accounts)) {
-          state.accounts.forEach((acc) => {
-            const match = decryptedPairs.find((p) => p.address === acc.address);
-            if (match) acc.seed = match.seed || '';
-          });
-          const activeAcc = state.accounts[state.activeAccountIndex];
-          if (activeAcc) state.seed = activeAcc.seed || '';
-        }
-
-        document.getElementById('walletLockScreen').classList.add('hidden');
-        renderAll();
-        playRetroSound('coin');
-        setStatus('ปลดล็อกกระเป๋าและถอดรหัส Seed สำเร็จ');
-      } catch (_) {
-        errBox.textContent = '❌ รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง';
-        errBox.classList.remove('hidden');
+      if (menuLbl) {
+        menuLbl.textContent = hasPw
+          ? '🔑 Change / Remove Master Password...'
+          : '🔒 Set Master Password (Encrypt Seeds)...';
       }
     }
 
@@ -2553,24 +2484,30 @@
     function setModernTab(tab) {
       document.getElementById('modNavDashboard').classList.toggle('active', tab === 'dashboard');
       document.getElementById('modNavTransactions').classList.toggle('active', tab === 'transactions');
-      if (tab === 'transactions') {
-        document.getElementById('modernTxSection')?.scrollIntoView({ behavior: 'smooth' });
+      const txSec = document.getElementById('modernTxSection');
+      if (txSec) {
+        txSec.classList.toggle('hidden', tab !== 'transactions');
+        if (tab === 'transactions') {
+          txSec.scrollIntoView({ behavior: 'smooth' });
+        }
       }
     }
 
     function renderModernView() {
       const modTick = document.getElementById('modernHeaderTick');
-      if (modTick) modTick.textContent = `${formatNumber(state.tick)}(Ep ${state.epoch})`;
+      if (modTick) modTick.textContent = `${formatNumber(state.tick)}(25s)`;
 
       const accounts = Array.isArray(state.accounts) ? state.accounts : [];
       const addrHeader = document.getElementById('modernAddressesHeader');
       if (addrHeader) addrHeader.textContent = `Addresses (${accounts.length}/15)`;
 
       const totalBalance = accounts.reduce((sum, acc) => sum + Number(acc.balance || 0), 0);
-      const bqubicRateUsd = currentQubicUsdPrice > 0 ? currentQubicUsdPrice * 1_000_000_000 : 261;
+      const bqubicRateUsd = currentQubicUsdPrice > 0 ? currentQubicUsdPrice * 1_000_000_000 : 271;
       const totalUsdValue = ((totalBalance / 1_000_000_000) * bqubicRateUsd).toFixed(2);
       const totalSummary = document.getElementById('modernTotalBalanceSummary');
-      if (totalSummary) totalSummary.textContent = `${formatNumber(totalBalance)} QUBIC / $${totalUsdValue}`;
+      if (totalSummary) {
+        totalSummary.innerHTML = `${formatNumber(totalBalance)} QUBIC <span class="text-slate-400 font-normal">/ $${totalUsdValue}</span>`;
+      }
 
       const showTable = document.getElementById('modernShowTableToggle')?.checked;
       const cardsGrid = document.getElementById('modernCardsGrid');
@@ -2606,38 +2543,49 @@
         cardsGrid.innerHTML = accounts
           .map((acc, idx) => {
             const isActive = idx === state.activeAccountIndex;
-            const bqubicRate = currentQubicUsdPrice > 0 ? currentQubicUsdPrice * 1_000_000_000 : 261;
-            const accUsd = (((acc.balance || 0) / 1_000_000_000) * bqubicRate).toFixed(2);
-            const hasSeed = Boolean(acc.seed && isValidQubicSeed(acc.seed));
+            const bqubicRate = currentQubicUsdPrice > 0 ? currentQubicUsdPrice * 1_000_000_000 : 271;
+            const rawUsd = ((acc.balance || 0) / 1_000_000_000) * bqubicRate;
+            const accUsd = rawUsd === 0 ? '0' : rawUsd.toFixed(2);
+            const accTxs = Array.isArray(acc.transactions) ? acc.transactions : [];
+            const lastRecv = accTxs.find((t) => t.type === 'received' && Number(t.amount) > 0);
             return `
               <div
                 onclick="switchActiveAccount(${idx})"
-                class="bg-[#121c26] border ${isActive ? 'border-[#23d3ee] ring-1 ring-[#23d3ee]/40' : 'border-[#223140] hover:border-[#375169]'} rounded-xl p-5 flex flex-col justify-between min-h-[210px] shadow-lg cursor-pointer transition"
+                class="bg-[#0f1922] border ${isActive ? 'border-[#23d3ee]/75' : 'border-[#1d2b38] hover:border-[#2e4559]'} rounded-xl p-6 flex flex-col justify-between min-h-[215px] shadow-md cursor-pointer transition"
               >
                 <div>
                   <div class="flex items-center justify-between gap-2">
-                    <div class="text-sm font-medium text-slate-200 truncate">${escapeHtml(acc.label)}</div>
-                    <div class="flex items-center gap-1.5">
-                      <span class="text-[10px] px-2 py-0.5 rounded ${hasSeed ? 'bg-emerald-950 text-emerald-300 border border-emerald-700' : 'bg-amber-950 text-amber-300 border border-amber-700'}">
-                        ${hasSeed ? 'Signed' : 'Watch'}
-                      </span>
-                      ${accounts.length > 1 ? `<button type="button" onclick="removeAccountAtIndex(${idx}, event)" title="Remove Account" class="text-slate-500 hover:text-rose-400 text-xs px-1">✕</button>` : ''}
+                    <div class="text-sm font-normal text-slate-100 truncate">${escapeHtml(acc.label)}</div>
+                    ${accounts.length > 1 ? `<button type="button" onclick="removeAccountAtIndex(${idx}, event)" title="Remove Account" class="text-slate-500 hover:text-rose-400 text-xs px-1">✕</button>` : ''}
+                  </div>
+
+                  <div class="mt-4">
+                    ${lastRecv ? `<div class="text-xs font-medium text-emerald-400 mb-0.5">${formatNumber(lastRecv.amount)} ↑</div>` : '<div class="h-4"></div>'}
+                    <div class="flex items-baseline gap-2">
+                      <span class="text-[28px] font-bold text-[#23d3ee] leading-none tracking-tight">${formatNumber(acc.balance || 0)}</span>
+                      <span class="text-xs font-medium text-[#23d3ee]">QUBIC</span>
                     </div>
+                    <div class="text-xs text-slate-300 mt-1.5">$${accUsd}</div>
                   </div>
-                  <div class="mt-4 flex items-baseline gap-1.5">
-                    <span class="text-3xl font-bold text-[#23d3ee] tracking-tight">${formatNumber(acc.balance || 0)}</span>
-                    <span class="text-xs font-semibold text-[#23d3ee]">QUBIC</span>
-                  </div>
-                  <div class="text-xs text-slate-400 mt-1">$${accUsd}</div>
-                  <div class="mt-3 text-[10px] font-mono text-slate-400 truncate" title="${acc.address}">${acc.address}</div>
                 </div>
 
-                <div class="pt-4 mt-4 border-t border-[#1c2a38] flex items-center justify-between">
-                  <button type="button" onclick="event.stopPropagation(); switchActiveAccount(${idx}); openSendModal()" title="Send QUBIC" class="modern-card-action">🚀</button>
-                  <button type="button" onclick="event.stopPropagation(); copySpecificAddress('${acc.address}')" title="Copy Address" class="modern-card-action">📋</button>
-                  <button type="button" onclick="event.stopPropagation(); switchActiveAccount(${idx}); syncQubicNetwork(true)" title="Sync Balance" class="modern-card-action">🔄</button>
-                  <button type="button" onclick="event.stopPropagation(); switchActiveAccount(${idx}); openQrModal()" title="Receive QR Code" class="modern-card-action">📱</button>
-                  <button type="button" onclick="event.stopPropagation(); switchActiveAccount(${idx}); openIdentityModal('generate')" title="View Seed / Keys" class="modern-card-action">🔑</button>
+                <!-- 5 Official Cyan Action Icons Centered at Bottom of Card -->
+                <div class="pt-5 flex items-center justify-center gap-3.5 text-[#23d3ee]">
+                  <button type="button" onclick="event.stopPropagation(); switchActiveAccount(${idx}); openSendModal()" title="Send / Payment" class="modern-card-action">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg>
+                  </button>
+                  <button type="button" onclick="event.stopPropagation(); switchActiveAccount(${idx}); syncQubicNetwork(true)" title="Refresh Balance" class="modern-card-action">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+                  </button>
+                  <button type="button" onclick="event.stopPropagation(); switchActiveAccount(${idx}); openQrModal()" title="Receive QR Code" class="modern-card-action">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M3 3h6v6H3V3zm2 2v2h2V5H5zm6-2h6v6h-6V3zm2 2v2h2V5h-2zM3 11h6v6H3v-6zm2 2v2h2v-2H5zm8-2h2v2h-2v-2zm2 2h2v2h-2v-2zm-2 2h2v2h-2v-2zm2 2h2v2h-2v-2z"/></svg>
+                  </button>
+                  <button type="button" onclick="event.stopPropagation(); window.open('https://explorer.qubic.org/network/address/${acc.address}', '_blank', 'noopener')" title="View on Qubic Explorer" class="modern-card-action">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/></svg>
+                  </button>
+                  <button type="button" onclick="event.stopPropagation(); switchActiveAccount(${idx}); openIdentityModal('generate')" title="Account Seed / Details" class="modern-card-action">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z"/></svg>
+                  </button>
                 </div>
               </div>
             `;
@@ -2646,6 +2594,9 @@
       }
 
       const searchTerm = (document.getElementById('modernSearchInput')?.value || '').trim().toLowerCase();
+      if (searchTerm) {
+        document.getElementById('modernTxSection')?.classList.remove('hidden');
+      }
       const filtered = state.transactions.filter((tx) => {
         if (!searchTerm) return true;
         return (
@@ -3867,7 +3818,7 @@
 
     function bringWindowToFront(winEl) {
       if (!winEl) return;
-      topWindowZIndex += 1;
+      topWindowZIndex = topWindowZIndex >= 60 ? 25 : topWindowZIndex + 1;
       winEl.style.zIndex = String(topWindowZIndex);
     }
 
